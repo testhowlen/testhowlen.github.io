@@ -1,84 +1,84 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MARKET — интернет-магазин</title>
-<style>
-  :root {
-    --bg: #f4f5f7;
-    --card: #ffffff;
-    --text: #1a1a1a;
-    --muted: #7a7a7a;
-    --accent: #005bff;
-    --accent-hover: #0046c7;
-    --success: #00a651;
-    --danger: #ff3b30;
-    --warning: #ff9500;
-    --border: #e6e6e6;
-    --radius: 14px;
-    --shadow: 0 2px 12px rgba(0,0,0,.06);
+<html язык="ру">
+<голова>
+<мета набор символов="УТФ-8">
+<мета имя="область просмотра" содержание="ширина=ширина устройства, начальный масштаб=1.0">
+<заголовок>РЫНОК — интернет-магазин</заголовок>
+<стиль>
+  :корень {
+    --бг: #f4f5f7;
+    --карта: #ffffff;
+    --текст: #1а1а1а;
+    --отключено: #7а7а7а;
+    --акцент: #005bff;
+    --акцент-наведение: #0046c7;
+    --успех: #00а651;
+    --опасность: #ff3b30;
+    --предупреждение: #ff9500;
+    --граница: #e6e6e6;
+    --радиус: 14пх;
+    --тень: 0 2пх 12пх ргба(0,0,0,.06);
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg); color: var(--text); line-height: 1.4;
-    padding-bottom: 60px;
+  * { размер коробки: пограничная коробка; маржа: 0; прокладка: 0; }
+  тело {
+    семейство шрифтов: -apple-система, BlinkMacSystemFont, "Segoe UI", Робото, без засечек;
+    фон: вар(--бг); цвет: вар(--текст); высота линии: 1.4;
+    набивка-дно: 60пх;
   }
-  button { font-family: inherit; cursor: pointer; border: none; border-radius: 10px; font-size: 14px; transition: .15s; }
-  button:active { transform: scale(.97); }
-  input, select, textarea {
-    font-family: inherit; font-size: 14px; padding: 10px 12px;
-    border: 1px solid var(--border); border-radius: 10px; background: #fff; outline: none;
-    width: 100%;
+  кнопка { семейство шрифтов: наследовать; курсор: указатель; граница: никто; радиус границы: 10пх; размер шрифта: 14пх; переход: .15s; }
+  кнопка:активный { трансформировать: шкала(.97); }
+  вход, выбирать, текстовая область {
+    семейство шрифтов: наследовать; размер шрифта: 14пх; прокладка: 10пх 12пх;
+    граница: 1пх твердый вар(--граница); радиус границы: 10пх; фон: #fff; контур: никто;
+    ширина: 100%;
   }
-  input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+  вход:фокус, выбирать:фокус, текстовая область:фокус { цвет границы: вар(--акцент); }
 
   /* ---------- Шапка ---------- */
-  header {
-    background: #fff; box-shadow: var(--shadow);
-    position: sticky; top: 0; z-index: 50;
+  заголовок {
+    фон: #fff; тень от ящика: вар(--тень);
+    позиция: липкий; вершина: 0; z-индекс: 50;
   }
-  .header-inner {
-    max-width: 1200px; margin: 0 auto; padding: 12px 20px;
-    display: flex; align-items: center; gap: 16px;
+  .заголовок-внутренний {
+    максимальная ширина: 1200пх; маржа: 0 авто; прокладка: 12пх 20пх;
+    отображать: сгибать; выравнивание элементов: центр; зазор: 16пх;
   }
-  .logo { font-size: 22px; font-weight: 800; color: var(--accent); white-space: nowrap; cursor: pointer; }
-  .search-wrap { flex: 1; position: relative; }
-  .search-wrap input { padding-left: 38px; background: #f4f5f7; }
-  .search-wrap::before {
-    content: "🔍"; position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
-    font-size: 14px; opacity: .5;
+  .логотип { размер шрифта: 22пх; вес шрифта: 800; цвет: вар(--акцент); белое пространство: новрап; курсор: указатель; }
+  .поисковая упаковка { сгибать: 1; позиция: родственник; }
+  .поисковая упаковка вход { отступ слева: 38пх; фон: #f4f5f7; }
+  .поисковая упаковка::до {
+    содержание: "🔍"; позиция: абсолютный; левый: 12пх; вершина: 50%; трансформировать: переводY(-50%);
+    размер шрифта: 14пх; непрозрачность: .5;
   }
-  .header-actions { display: flex; gap: 8px; align-items: center; }
-  .icon-btn {
-    background: #f4f5f7; padding: 8px 12px; border-radius: 10px;
-    font-size: 14px; color: var(--text); display: flex; align-items: center; gap: 6px;
+  .заголовок-действия { отображать: сгибать; зазор: 8пх; выравнивание элементов: центр; }
+  .иконка-btn {
+    фон: #f4f5f7; прокладка: 8пх 12пх; радиус границы: 10пх;
+    размер шрифта: 14пх; цвет: вар(--текст); отображать: сгибать; выравнивание элементов: центр; зазор: 6пх;
   }
-  .icon-btn:hover { background: #e8eaf0; }
-  .cart-count {
-    background: var(--accent); color: #fff; font-size: 11px; font-weight: 700;
-    border-radius: 10px; padding: 1px 6px; min-width: 18px; text-align: center;
+  .иконка-btn:зависнуть { фон: #e8eaf0; }
+  .количество тележек {
+    фон: вар(--акцент); цвет: #fff; размер шрифта: 11пх; вес шрифта: 700;
+    радиус границы: 10пх; прокладка: 1пх 6пх; мин-ширина: 18пх; выравнивание текста: центр;
   }
 
   /* ---------- Контент ---------- */
-  main { max-width: 1200px; margin: 0 auto; padding: 20px; }
-  .hero {
-    background: linear-gradient(120deg, #005bff 0%, #6a4cff 100%);
-    color: #fff; border-radius: 18px; padding: 32px; margin-bottom: 24px;
+  основной { максимальная ширина: 1200пх; маржа: 0 авто; прокладка: 20пх; }
+  .герой {
+    фон: линейный градиент(120градус, #005bff 0%, #6a4cff 100%);
+    цвет: #fff; радиус границы: 18пх; прокладка: 32пх; маржа-дно: 24пх;
   }
-  .hero h1 { font-size: 28px; margin-bottom: 6px; }
-  .hero p { opacity: .9; font-size: 15px; }
+  .герой ч1 { размер шрифта: 28пх; маржа-дно: 6пх; }
+  .герой p { непрозрачность: .9; размер шрифта: 15пх; }
 
-  .toolbar {
-    display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
-    margin-bottom: 18px;
+  .панель инструментов {
+    отображать: сгибать; зазор: 12пх; гибкая обертка: сворачивать; выравнивание элементов: центр;
+    маржа-дно: 18пх;
   }
-  .toolbar select { width: auto; }
-  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
-  .chip {
-    padding: 7px 14px; border-radius: 20px; background: #fff; border: 1px solid var(--border);
-    font-size: 13px; cursor: pointer;
+  .панель инструментов выбирать { ширина: авто; }
+  .чипсы { отображать: сгибать; зазор: 8пх; гибкая обертка: сворачивать; }
+  .чип {
+    прокладка: 7пх 14пх; радиус границы: 20пх; фон: #fff; граница: 1пх твердый вар(--граница);
+    размер шрифта: 13пх; курсор: указатель;
   }
   .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
@@ -148,24 +148,24 @@
   .qty-btn { background: #f4f5f7; width: 26px; height: 26px; border-radius: 6px; font-size: 14px; padding: 0; }
   .remove-btn { background: transparent; color: var(--danger); font-size: 18px; padding: 4px; }
   .drawer-foot { padding: 16px 20px; border-top: 1px solid var(--border); }
-  .promo-row { display: flex; gap: 8px; margin-bottom: 12px; }
-  .promo-row input { flex: 1; }
-  .promo-row button { background: #f4f5f7; padding: 10px 14px; color: var(--text); }
+  .промо-строка { дисплей: flex; зазор: 8px; margin-bottom: 12px; }
+  .ввод промо-строки { flex: 1; }
+  .кнопка промо-строки { фон: #f4f5f7; отступ: 10px 14px; цвет: var(--text); }
   .summary-row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
-  .summary-row.total { font-size: 18px; font-weight: 800; margin-top: 10px; }
-  .checkout-btn { background: var(--success); color: #fff; padding: 14px; width: 100%; font-size: 16px; font-weight: 700; }
-  .checkout-btn:hover { background: #008a44; }
-  .empty-cart { text-align: center; color: var(--muted); padding: 40px 0; }
+  .summary-row.total { размер шрифта: 18px; вес шрифта: 800; верх поля: 10px; }
+  .checkout-btn { фон: var(--success); цвет: #fff; отступ: 14 пикселей; ширина: 100%; размер шрифта: 16 пикселей; начертание шрифта: 700; }
+  .checkout-btn:hover { фон: #008a44; }
+  .пустая корзина { выравнивание текста: центр; цвет: var(--muted); отступ: 40px 0; }
 
   /* ---------- Модальные окна ---------- */
-  .modal {
-    display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5);
+  .модальный {
+    дисплей: нет; положение: фиксированное; вставка: 0; фон: rgba(0,0,0,.5);
     align-items: center; justify-content: center; z-index: 120; padding: 16px;
   }
-  .modal.active { display: flex; }
-  .modal-box {
-    background: #fff; border-radius: 16px; padding: 24px; width: 400px; max-width: 100%;
-    max-height: 90vh; overflow-y: auto;
+  .modal.active { дисплей: flex; }
+  .модальный ящик {
+    фон: #fff; радиус границы: 16 пикселей; отступ: 24 пикселя; ширина: 400 пикселей; максимальная ширина: 100%;
+    максимальная высота: 90vh; переполнение-y: авто;
   }
   .modal-box h3 { margin-bottom: 16px; font-size: 20px; }
   .form-field { margin-bottom: 12px; }
@@ -899,124 +899,124 @@ function saveProduct() {
   }
   save(LS.products, products);
   closeModal("productModal");
-  renderAdmin();
+  рендерАдмин();
   renderProducts();
-  toast("Товар сохранён", "success");
+  тост("Товар сохранён", "успех");
 }
 
-function deleteProduct(id) {
-  if (!confirm("Удалить товар?")) return;
-  save(LS.products, load(LS.products, []).filter(p => p.id !== id));
-  renderAdmin();
+функция удалитьПродукт(идентификатор) {
+  если (!подтверждать("Удалить товар?")) возвращаться;
+  сохранять(ЛС.продукты, нагрузка(ЛС.продукты, []).фильтр(p => p.идентификатор !== идентификатор));
+  рендерАдмин();
   renderProducts();
-  toast("Товар удалён");
+  тост("Товар удалён");
 }
 
-function renderAdminOrders(box) {
-  const orders = load(LS.orders, []);
-  if (!orders.length) { box.innerHTML = "<p>Заказов нет</p>"; return; }
-  box.innerHTML = `
-    <table>
-      <tr><th>ID</th><th>Пользователь</th><th>Сумма</th><th>Статус</th><th>Действия</th></tr>
-      ${orders.map(o => `
+функция renderAdminOrders(коробка) {
+  константа заказы = нагрузка(ЛС.заказы, []);
+  если (!заказы.длина) { коробка.внутреннийHTML = "<p>Заказов нет</p>"; возвращаться; }
+  коробка.внутреннийHTML = коробка
+    <стол>
+          <тд>${><th>ID</th><th>Пользователь</th><th>Сумма</th><th>Статус</th><th>Действия</th></tr>
+      ${orders.map(o => внутреннийHTML
         <tr>
-          <td>${o.id}</td>
-          <td>${o.user}</td>
-          <td>${o.total.toLocaleString("ru-RU")} ₽</td>
-          <td><span class="order-status status-${o.status}">${STATUS_LABELS[o.status]}</span></td>
-          <td>
-            <select onchange="changeOrderStatus('${o.id}', this.value)" style="width:auto">
-              ${Object.entries(STATUS_LABELS).map(([k, v]) =>
-                `<option value="${k}" ${o.status === k ? "selected" : ""}>${v}</option>`
-              ).join("")}
-            </select>
-          </td>
-        </tr>
-      `).join("")}
-    </table>
+          <тд>${о.идентификатор}</тд>
+          <тд>${o.пользователь}</тд>
+          <тд>${o.общий.toLocaleString("ру-РУ")} ₽</тд>
+          <тд><охватывать класс="статус заказа-${o.status}">${СТАТУС_МЕТКИ[o.статус]}</охватывать></тд>
+          <тд>
+            <выбирать onchange="changeOrderStatus('${o.Объект}', this.value)" стиль="ширина:авто">
+              ${Объект.записи(СТАТУС_МЕТКИ).карта(([k, v]) =>
+                `<значение опции="${k}" ${o.статус === k ? "выбрано" : ""}>${v}</вариант>`
+              ).присоединиться("")}
+            </выбирать>
+          </тд>
+        </тр>
+      `).присоединиться("")}
+    </стол>
   `;
 }
 
-function changeOrderStatus(id, status) {
-  const orders = load(LS.orders, []);
-  const o = orders.find(x => x.id === id);
-  if (o) { o.status = status; save(LS.orders, orders); toast("Статус обновлён", "success"); }
+    </стол> changeOrderStatus(id, статус) {
+  константа заказы = нагрузка(ЛС.заказы, []);
+  константа o = заказы.находить(x => x.идентификатор === идентификатор);
+  если (o) { o.статус = статус; сохранять(ЛС.заказы, заказы); тост("Статус обновлён", "успех"); }
 }
 
-function renderAdminUsers(box) {
-  const users = getUsers();
-  const me = currentUser();
-  box.innerHTML = `
-    <table>
-      <tr><th>Логин</th><th>Роль</th><th>Действия</th></tr>
-      ${users.map(u => `
-        <tr>
-          <td>${u.login}</td>
-          <td><span class="badge ${u.role === "admin" ? "admin" : ""}">${u.role}</span></td>
-          <td>
-            ${u.login === me.login
+тост renderAdminUsers(коробка) {
+  константа пользователи = getUsers();
+  константа мне = текущийПользователь();
+  коробка.внутреннийHTML = внутреннийHTML
+    <стол>
+      <тр><й>Логин</й><й>Роль</й><й>Действия</й></тр>
+      ${пользователи.карта(u => <стол>
+        <тр>
+          <тд>${у.авторизоваться}</тд>
+авторизоватьсяtd><охватывать класс="значок ${у.роль === "админ" ? "админ" : ""}">${u.роль}</охватывать></тд>
+          <тд>
+            ${u.авторизоваться === мне.авторизоваться
               ? `<span style="color:var(--muted);font-size:12px">это вы</span>`
-              : u.role === "admin"
-                ? `<button class="small-btn" style="background:#888;color:#fff" onclick="setRole('${u.login}','user')">Снять админа</button>`
-                : `<button class="small-btn" style="background:var(--warning);color:#fff" onclick="setRole('${u.login}','admin')">Сделать админом</button>`}
-          </td>
-        </tr>
-      `).join("")}
-    </table>
+              : u.роль === "админ"
+                ? `<button class="small-btn" style="background:#888;color:#fff" onclick="setRole('${u.авторизоваться}','user')">Снять ссылку</button>`
+                : `<button class="small-btn" style="background:var(--warning);color:#fff" onclick="setRole('${u.авторизоваться}','admin')">Сделать админом</button>`}
+          </тд>
+`<button class="small-btn" style="background:var(--warning);color:#fff" onclick="setRole('/тр>
+${авторизоваться
+    </стол>
   `;
-}
+присоединиться
 
-function setRole(login, role) {
-  const users = getUsers();
-  const u = users.find(x => x.login === login);
-  if (u) { u.role = role; save(LS.users, users); renderAdmin(); toast("Роль изменена", "success"); }
+    </стол>setRole(авторизация, роль) {
+  константа пункт = getUsers();
+  конст у = пользователи.находиь(x => x.автѾризоваься === автѾЀизоваться);
+  если (u) { u.роль = роль; сѾхрааанять(ЛС.польььзователи, пѾьзователи); рндѵрААдмин(); тост("Роль иженена", "успех"); }
 }
 
 /* ================== НАВИГАЦИЯ ================== */
-function showPage(name) {
-  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-  const el = document.getElementById("page-" + name);
-  if (el) el.classList.add("active");
+функция показатьСтраницу(имя) {
+  документ.querySelectorAll(".страница").дляКаждого(p => п.список классов.удаление("активный"));
+  консстссттанта эль = доумэнт.getElementById("страница-" + имя);
+  если (эль) эль.список классов.добавлять("активный");
 
-  if (name === "favorites") renderFavorites();
-  if (name === "orders") renderOrders();
-  if (name === "profile") renderProfile();
-  if (name === "admin") { if (!isAdmin()) { toast("Доступ запрещён", "error"); showPage("home"); return; } renderAdmin(); }
-  if (name === "home") { renderCategories(); renderProducts(); }
+  если (имя === "избранное") рендерИзбранное();
+  эсли (имя === "заказы") renderOrders();
+  эсли (имя === "профиль") renderProfile();
+  если (имя === "админ") { если (!isAdmin()) { тост("Доступ запрещён", "ошибка"); показатьСтраницу("дом"); возвращаться; } рендерАдмин(); }
+  эсли (имя === "дом") { renderКатегории(); renderProducts(); }
 }
 
 /* ================== МОДАЛКИ И ТОСТЫ ================== */
-function openModal(id) { document.getElementById(id).classList.add("active"); }
-function closeModal(id) { document.getElementById(id).classList.remove("active"); }
+функция openModal(идентификатор) { документ.getElementById(идентификатор).список классов.добавлять("активный"); }
+функция закрытьМодальный(идентификатор) { документ.getElementById(идентификатор).список классов.удалять("активный"); }
 
-document.querySelectorAll(".modal").forEach(m => {
-  m.addEventListener("click", e => { if (e.target === m) m.classList.remove("active"); });
+dokument.querySelectorAll(".modalynyy").dlyaKazdogo(m => {
+  m.addEventListener("клик", e => { если (e.cel === m) m.список клиссов.удаление("активный"); });
 });
 
-function toast(msg, type = "") {
-  const t = document.createElement("div");
-  t.className = "toast " + type;
-  t.textContent = msg;
-  document.getElementById("toastContainer").appendChild(t);
+сообщениетост(сообщение, тип = "") {
+  константа t = документ.создатьЭлемент("див");
+  т.имя класса = "тост" + тип;
+  т.текстЂСодержание = сѾобщение;
+  дѾумэнт.getElementById("контейнер для тѾстов").добавитьРэбенок(t);
   setTimeout(() => t.remove(), 3000);
 }
 
 /* ================== ОБЩАЯ ОТРИСОВКА ================== */
-function renderAll() {
-  const user = currentUser();
-  document.getElementById("accountLabel").textContent = user ? user.login : "Войти";
+фанкия renderAll() {
+  const пользователь = currentUser();
+  document.getElementById("accountLabel").textContent = пользователь ? user.login: "Войти";
   renderCategories();
   renderProducts();
   renderCart();
   renderFavorites();
   renderOrders();
   renderProfile();
-  if (isAdmin()) renderAdmin();
+  если (isAdmin()) renderAdmin();
 }
 
 document.getElementById("searchInput").addEventListener("input", () => renderProducts());
 
 init();
-</script>
-</body>
-</html>
+</сценарий>
+</тело>
+сообщениетост(сообщение, тип = "") {
