@@ -1,341 +1,1022 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Мини-магазин</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, sans-serif; background: #f5f5f7; color: #222; padding: 20px; }
-    h1 { text-align: center; margin-bottom: 16px; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MARKET — интернет-магазин</title>
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --card: #ffffff;
+    --text: #1a1a1a;
+    --muted: #7a7a7a;
+    --accent: #005bff;
+    --accent-hover: #0046c7;
+    --success: #00a651;
+    --danger: #ff3b30;
+    --warning: #ff9500;
+    --border: #e6e6e6;
+    --radius: 14px;
+    --shadow: 0 2px 12px rgba(0,0,0,.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.4;
+    padding-bottom: 60px;
+  }
+  button { font-family: inherit; cursor: pointer; border: none; border-radius: 10px; font-size: 14px; transition: .15s; }
+  button:active { transform: scale(.97); }
+  input, select, textarea {
+    font-family: inherit; font-size: 14px; padding: 10px 12px;
+    border: 1px solid var(--border); border-radius: 10px; background: #fff; outline: none;
+    width: 100%;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); }
 
-    .topbar { max-width: 900px; margin: 0 auto 20px; display: flex; justify-content: flex-end; gap: 10px; align-items: center; }
-    .topbar button { background: #0071e3; }
-    .topbar .logout { background: #888; }
-    .topbar .admin { background: #ff9500; }
+  /* ---------- Шапка ---------- */
+  header {
+    background: #fff; box-shadow: var(--shadow);
+    position: sticky; top: 0; z-index: 50;
+  }
+  .header-inner {
+    max-width: 1200px; margin: 0 auto; padding: 12px 20px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .logo { font-size: 22px; font-weight: 800; color: var(--accent); white-space: nowrap; cursor: pointer; }
+  .search-wrap { flex: 1; position: relative; }
+  .search-wrap input { padding-left: 38px; background: #f4f5f7; }
+  .search-wrap::before {
+    content: "🔍"; position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    font-size: 14px; opacity: .5;
+  }
+  .header-actions { display: flex; gap: 8px; align-items: center; }
+  .icon-btn {
+    background: #f4f5f7; padding: 8px 12px; border-radius: 10px;
+    font-size: 14px; color: var(--text); display: flex; align-items: center; gap: 6px;
+  }
+  .icon-btn:hover { background: #e8eaf0; }
+  .cart-count {
+    background: var(--accent); color: #fff; font-size: 11px; font-weight: 700;
+    border-radius: 10px; padding: 1px 6px; min-width: 18px; text-align: center;
+  }
 
-    .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; max-width: 900px; margin: 0 auto; }
-    .product { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.08); text-align: center; }
-    .product h3 { margin-bottom: 8px; font-size: 18px; }
-    .price { color: #0071e3; font-weight: bold; margin: 8px 0; }
-    button { background: #0071e3; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; }
-    button:hover { background: #005bb5; }
+  /* ---------- Контент ---------- */
+  main { max-width: 1200px; margin: 0 auto; padding: 20px; }
+  .hero {
+    background: linear-gradient(120deg, #005bff 0%, #6a4cff 100%);
+    color: #fff; border-radius: 18px; padding: 32px; margin-bottom: 24px;
+  }
+  .hero h1 { font-size: 28px; margin-bottom: 6px; }
+  .hero p { opacity: .9; font-size: 15px; }
 
-    .cart { max-width: 900px; margin: 30px auto 0; background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
-    .cart-item { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #eee; }
-    .total { font-weight: bold; margin-top: 12px; text-align: right; }
-    .pay { display: block; margin: 20px auto 0; background: #34c759; }
-    .pay:hover { background: #2aa84a; }
+  .toolbar {
+    display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+    margin-bottom: 18px;
+  }
+  .toolbar select { width: auto; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    padding: 7px 14px; border-radius: 20px; background: #fff; border: 1px solid var(--border);
+    font-size: 13px; cursor: pointer;
+  }
+  .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5); align-items: center; justify-content: center; z-index: 10; }
-    .modal.active { display: flex; }
-    .modal-box { background: #fff; padding: 24px; border-radius: 12px; width: 340px; text-align: center; }
-    .modal-box input { width: 100%; padding: 8px; margin: 6px 0; border: 1px solid #ccc; border-radius: 8px; }
-    .modal-box button { width: 100%; margin-top: 8px; }
+  /* ---------- Каталог ---------- */
+  .products {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px;
+  }
+  .product {
+    background: var(--card); border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--shadow); display: flex; flex-direction: column;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .product:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.10); }
+  .product-img {
+    height: 150px; display: flex; align-items: center; justify-content: center;
+    font-size: 56px; background: linear-gradient(135deg, #eef2ff, #f9f0ff);
+    position: relative;
+  }
+  .fav-btn {
+    position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,.9);
+    width: 32px; height: 32px; border-radius: 50%; font-size: 16px;
+    display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .fav-btn.active { color: var(--danger); }
+  .product-body { padding: 12px 14px 14px; display: flex; flex-direction: column; flex: 1; }
+  .product-name { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .rating { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .rating .stars { color: #ffb400; }
+  .product-price { font-size: 19px; font-weight: 800; color: var(--text); margin-bottom: 10px; }
+  .product-price .old {
+    font-size: 13px; color: var(--muted); text-decoration: line-through;
+    font-weight: 400; margin-left: 6px;
+  }
+  .add-btn { background: var(--accent); color: #fff; padding: 10px; width: 100%; margin-top: auto; }
+  .add-btn:hover { background: var(--accent-hover); }
+  .add-btn.in-cart { background: var(--success); }
 
-    .admin-panel { max-width: 900px; margin: 30px auto 0; background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
-    .admin-panel table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-    .admin-panel th, .admin-panel td { padding: 8px; border-bottom: 1px solid #eee; text-align: left; }
-    .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px; background: #ddd; }
-    .badge.admin { background: #ff9500; color: #fff; }
-  </style>
+  /* ---------- Корзина (боковая) ---------- */
+  .overlay {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 90;
+  }
+  .overlay.active { display: block; }
+  .drawer {
+    position: fixed; top: 0; right: -420px; width: 400px; max-width: 92vw; height: 100%;
+    background: #fff; z-index: 100; transition: right .25s ease; display: flex; flex-direction: column;
+    box-shadow: -4px 0 24px rgba(0,0,0,.15);
+  }
+  .drawer.active { right: 0; }
+  .drawer-head {
+    padding: 18px 20px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .drawer-head h2 { font-size: 18px; }
+  .close-btn { background: #f4f5f7; width: 32px; height: 32px; border-radius: 50%; font-size: 16px; padding: 0; }
+  .drawer-body { flex: 1; overflow-y: auto; padding: 16px 20px; }
+  .cart-item {
+    display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f0f0f0;
+  }
+  .cart-item-img {
+    width: 56px; height: 56px; border-radius: 10px; background: #f4f5f7;
+    display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0;
+  }
+  .cart-item-info { flex: 1; min-width: 0; }
+  .cart-item-name { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .cart-item-price { font-size: 14px; color: var(--muted); }
+  .qty-controls { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  .qty-btn { background: #f4f5f7; width: 26px; height: 26px; border-radius: 6px; font-size: 14px; padding: 0; }
+  .remove-btn { background: transparent; color: var(--danger); font-size: 18px; padding: 4px; }
+  .drawer-foot { padding: 16px 20px; border-top: 1px solid var(--border); }
+  .promo-row { display: flex; gap: 8px; margin-bottom: 12px; }
+  .promo-row input { flex: 1; }
+  .promo-row button { background: #f4f5f7; padding: 10px 14px; color: var(--text); }
+  .summary-row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
+  .summary-row.total { font-size: 18px; font-weight: 800; margin-top: 10px; }
+  .checkout-btn { background: var(--success); color: #fff; padding: 14px; width: 100%; font-size: 16px; font-weight: 700; }
+  .checkout-btn:hover { background: #008a44; }
+  .empty-cart { text-align: center; color: var(--muted); padding: 40px 0; }
+
+  /* ---------- Модальные окна ---------- */
+  .modal {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5);
+    align-items: center; justify-content: center; z-index: 120; padding: 16px;
+  }
+  .modal.active { display: flex; }
+  .modal-box {
+    background: #fff; border-radius: 16px; padding: 24px; width: 400px; max-width: 100%;
+    max-height: 90vh; overflow-y: auto;
+  }
+  .modal-box h3 { margin-bottom: 16px; font-size: 20px; }
+  .form-field { margin-bottom: 12px; }
+  .form-field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  .modal-actions { display: flex; gap: 8px; margin-top: 16px; }
+  .modal-actions button { flex: 1; padding: 11px; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-secondary { background: #f4f5f7; color: var(--text); }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .link-btn { background: transparent; color: var(--accent); padding: 6px; font-size: 13px; width: 100%; }
+
+  /* ---------- Страницы/вкладки ---------- */
+  .page { display: none; }
+  .page.active { display: block; }
+  .page-title { font-size: 22px; font-weight: 800; margin-bottom: 16px; }
+
+  .order-card {
+    background: #fff; border-radius: var(--radius); padding: 16px; margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .order-head { display: flex; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; }
+  .order-status {
+    padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600;
+  }
+  .status-new { background: #e6f0ff; color: var(--accent); }
+  .status-processing { background: #fff4e0; color: var(--warning); }
+  .status-delivered { background: #e6f9ef; color: var(--success); }
+  .status-cancelled { background: #ffe6e6; color: var(--danger); }
+
+  .profile-card {
+    background: #fff; border-radius: var(--radius); padding: 20px;
+    box-shadow: var(--shadow); display: flex; align-items: center; gap: 16px;
+  }
+  .avatar {
+    width: 56px; height: 56px; border-radius: 50%; background: var(--accent);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 700;
+  }
+
+  /* ---------- Админка ---------- */
+  .admin-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+  .admin-tab {
+    padding: 8px 16px; border-radius: 10px; background: #fff; border: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .admin-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius); overflow: hidden; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; text-align: left; font-size: 14px; }
+  th { background: #fafafa; font-weight: 600; color: var(--muted); font-size: 12px; text-transform: uppercase; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px; background: #eee; }
+  .badge.admin { background: var(--warning); color: #fff; }
+  .small-btn { padding: 5px 10px; font-size: 12px; }
+
+  /* ---------- Тосты ---------- */
+  .toast-container {
+    position: fixed; bottom: 20px; right: 20px; z-index: 200;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .toast {
+    background: #222; color: #fff; padding: 12px 18px; border-radius: 10px;
+    font-size: 14px; box-shadow: 0 4px 16px rgba(0,0,0,.2);
+    animation: slideIn .25s ease;
+  }
+  .toast.success { background: var(--success); }
+  .toast.error { background: var(--danger); }
+  @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  @media (max-width: 640px) {
+    .header-inner { flex-wrap: wrap; }
+    .search-wrap { order: 3; flex-basis: 100%; }
+    .hero { padding: 22px; }
+    .hero h1 { font-size: 22px; }
+  }
+</style>
 </head>
 <body>
 
-  <h1>🛍️ Мини-магазин</h1>
+<header>
+  <div class="header-inner">
+    <div class="logo" onclick="showPage('home')">MARKET</div>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Искать товары...">
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" onclick="showPage('favorites')">❤️</button>
+      <button class="icon-btn" onclick="showPage('orders')">📦</button>
+      <button class="icon-btn" id="accountBtn" onclick="onAccountClick()">👤 <span id="accountLabel">Войти</span></button>
+      <button class="icon-btn" onclick="toggleCart()">🛒 <span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
 
-  <div class="topbar" id="topbar"></div>
+<main>
+  <!-- ГЛАВНАЯ -->
+  <section id="page-home" class="page active">
+    <div class="hero">
+      <h1>Добро пожаловать в MARKET</h1>
+      <p>Тысячи товаров, быстрая доставка, удобная оплата</p>
+    </div>
 
-  <div class="products" id="products"></div>
+    <div class="toolbar">
+      <div class="chips" id="categoryChips"></div>
+      <select id="sortSelect" onchange="renderProducts()">
+        <option value="default">По умолчанию</option>
+        <option value="price-asc">Цена ↑</option>
+        <option value="price-desc">Цена ↓</option>
+        <option value="rating">По рейтингу</option>
+      </select>
+    </div>
 
-  <div class="cart" id="cartSection">
+    <div class="products" id="productsGrid"></div>
+  </section>
+
+  <!-- ИЗБРАННОЕ -->
+  <section id="page-favorites" class="page">
+    <div class="page-title">❤️ Избранное</div>
+    <div class="products" id="favoritesGrid"></div>
+  </section>
+
+  <!-- ЗАКАЗЫ -->
+  <section id="page-orders" class="page">
+    <div class="page-title">📦 Мои заказы</div>
+    <div id="ordersList"></div>
+  </section>
+
+  <!-- ПРОФИЛЬ -->
+  <section id="page-profile" class="page">
+    <div class="page-title">👤 Профиль</div>
+    <div id="profileContent"></div>
+  </section>
+
+  <!-- АДМИНКА -->
+  <section id="page-admin" class="page">
+    <div class="page-title">⚙️ Админ-панель</div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="products" onclick="switchAdminTab('products')">Товары</button>
+      <button class="admin-tab" data-tab="orders" onclick="switchAdminTab('orders')">Заказы</button>
+      <button class="admin-tab" data-tab="users" onclick="switchAdminTab('users')">Пользователи</button>
+    </div>
+    <div id="adminContent"></div>
+  </section>
+</main>
+
+<!-- КОРЗИНА -->
+<div class="overlay" id="overlay" onclick="toggleCart(false)"></div>
+<aside class="drawer" id="cartDrawer">
+  <div class="drawer-head">
     <h2>Корзина</h2>
-    <div id="cartItems"><p>Корзина пуста</p></div>
-    <div class="total" id="total"></div>
-    <button class="pay" id="payBtn" style="display:none">Оплатить</button>
+    <button class="close-btn" onclick="toggleCart(false)">✕</button>
   </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
 
-  <!-- Модальное окно: вход/регистрация -->
-  <div class="modal" id="authModal">
-    <div class="modal-box">
-      <h3 id="authTitle">Вход</h3>
-      <input type="text" id="authLogin" placeholder="Логин">
-      <input type="password" id="authPass" placeholder="Пароль">
-      <button id="authSubmit">Войти</button>
-      <button id="authSwitch" style="background:#888">Нет аккаунта? Регистрация</button>
-      <button id="authCancel" style="background:#ccc;color:#222">Отмена</button>
+<!-- МОДАЛКА АВТОРИЗАЦИИ -->
+<div class="modal" id="authModal">
+  <div class="modal-box">
+    <h3 id="authTitle">Вход</h3>
+    <div class="form-field">
+      <label>Логин</label>
+      <input type="text" id="authLogin" placeholder="Введите логин">
+    </div>
+    <div class="form-field">
+      <label>Пароль</label>
+      <input type="password" id="authPass" placeholder="Введите пароль">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal('authModal')">Отмена</button>
+      <button class="btn-primary" id="authSubmit" onclick="submitAuth()">Войти</button>
+    </div>
+    <button class="link-btn" id="authSwitch" onclick="switchAuthMode()">Нет аккаунта? Регистрация</button>
+  </div>
+</div>
+
+<!-- МОДАЛКА ОФОРМЛЕНИЯ ЗАКАЗА -->
+<div class="modal" id="checkoutModal">
+  <div class="modal-box">
+    <h3>Оформление заказа</h3>
+    <div class="form-field">
+      <label>Имя получателя</label>
+      <input type="text" id="orderName" placeholder="Иван Иванов">
+    </div>
+    <div class="form-field">
+      <label>Телефон</label>
+      <input type="text" id="orderPhone" placeholder="+7 900 000-00-00">
+    </div>
+    <div class="form-field">
+      <label>Адрес доставки</label>
+      <input type="text" id="orderAddress" placeholder="Город, улица, дом, квартира">
+    </div>
+    <div class="form-field">
+      <label>Способ оплаты</label>
+      <select id="orderPayment">
+        <option value="card">Картой онлайн</option>
+        <option value="cash">Наличными при получении</option>
+      </select>
+    </div>
+    <div class="form-field" id="cardFields">
+      <label>Номер карты</label>
+      <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal('checkoutModal')">Отмена</button>
+      <button class="btn-primary" onclick="confirmOrder()">Оформить</button>
     </div>
   </div>
+</div>
 
-  <!-- Модальное окно оплаты -->
-  <div class="modal" id="payModal">
-    <div class="modal-box">
-      <h3>Оплата картой</h3>
-      <input type="text" id="cardNumber" placeholder="Номер карты (16 цифр)" maxlength="16">
-      <input type="text" id="cardName" placeholder="Имя владельца">
-      <input type="text" id="cardExp" placeholder="ММ/ГГ" maxlength="5">
-      <input type="text" id="cardCvc" placeholder="CVC" maxlength="3">
-      <button id="confirmPay">Подтвердить оплату</button>
-      <button id="cancelPay" style="background:#888">Отмена</button>
+<!-- МОДАЛКА ТОВАРА В АДМИНКЕ -->
+<div class="modal" id="productModal">
+  <div class="modal-box">
+    <h3 id="productModalTitle">Новый товар</h3>
+    <input type="hidden" id="editProductId">
+    <div class="form-field"><label>Название</label><input id="pName"></div>
+    <div class="form-field"><label>Цена</label><input id="pPrice" type="number"></div>
+    <div class="form-field"><label>Эмодзи-иконка</label><input id="pIcon" placeholder="🎁"></div>
+    <div class="form-field"><label>Категория</label><input id="pCategory" placeholder="Электроника"></div>
+    <div class="form-field"><label>Описание</label><textarea id="pDesc" rows="2"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal('productModal')">Отмена</button>
+      <button class="btn-primary" onclick="saveProduct()">Сохранить</button>
     </div>
   </div>
+</div>
 
-  <script>
-    // ---------- "База данных" в localStorage (учебно, НЕ для продакшена) ----------
-    const DB_KEY = "shop_users";
-    const SESSION_KEY = "shop_session";
+<div class="toast-container" id="toastContainer"></div>
 
-    function loadUsers() {
-      return JSON.parse(localStorage.getItem(DB_KEY) || "[]");
-    }
-    function saveUsers(users) {
-      localStorage.setItem(DB_KEY, JSON.stringify(users));
-    }
-    function getSession() {
-      return localStorage.getItem(SESSION_KEY);
-    }
-    function setSession(login) {
-      localStorage.setItem(SESSION_KEY, login);
-    }
-    function clearSession() {
-      localStorage.removeItem(SESSION_KEY);
-    }
-    function currentUser() {
-      const login = getSession();
-      if (!login) return null;
-      return loadUsers().find(u => u.login === login) || null;
-    }
+<script>
+/* ================== ХРАНИЛИЩЕ ================== */
+const LS = {
+  users: "mkt_users",
+  session: "mkt_session",
+  products: "mkt_products",
+  cart: "mkt_cart",
+  favorites: "mkt_favorites",
+  orders: "mkt_orders",
+  promo: "mkt_promo"
+};
 
-    // Первый запуск: создаём админа admin / admin123
-    (function initAdmin() {
-      const users = loadUsers();
-      if (!users.some(u => u.login === "admin")) {
-        users.push({ login: "admin", pass: "admin123", role: "admin" });
-        saveUsers(users);
-      }
-    })();
+function load(key, def) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? def; }
+  catch { return def; }
+}
+function save(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
 
-    // ---------- Товары и корзина ----------
-    const products = [
-      { id: 1, name: "Кружка", price: 500 },
-      { id: 2, name: "Футболка", price: 1200 },
-      { id: 3, name: "Блокнот", price: 300 },
-      { id: 4, name: "Рюкзак", price: 2500 }
-    ];
-    let cart = [];
+/* ================== ДАННЫЕ ПО УМОЛЧАНИЮ ================== */
+const DEFAULT_PRODUCTS = [
+  { id: 1, name: "Смартфон X15", price: 32990, oldPrice: 37990, icon: "📱", category: "Электроника", rating: 4.8, desc: "6.5\" AMOLED, 256 ГБ" },
+  { id: 2, name: "Ноутбук Pro", price: 74990, oldPrice: 82990, icon: "💻", category: "Электроника", rating: 4.7, desc: "16 ГБ RAM, 512 ГБ SSD" },
+  { id: 3, name: "Наушники Air", price: 8990, oldPrice: 0, icon: "🎧", category: "Электроника", rating: 4.6, desc: "Беспроводные, ANC" },
+  { id: 4, name: "Кроссовки Run", price: 6490, oldPrice: 7990, icon: "👟", category: "Одежда", rating: 4.5, desc: "Размеры 38–45" },
+  { id: 5, name: "Куртка зимняя", price: 11990, oldPrice: 0, icon: "🧥", category: "Одежда", rating: 4.4, desc: "Утеплитель 200 г" },
+  { id: 6, name: "Кружка керамическая", price: 590, oldPrice: 0, icon: "☕", category: "Дом", rating: 4.9, desc: "350 мл" },
+  { id: 7, name: "Настольная лампа", price: 2490, oldPrice: 2990, icon: "💡", category: "Дом", rating: 4.3, desc: "LED, регулировка" },
+  { id: 8, name: "Рюкзак городской", price: 3990, oldPrice: 0, icon: "🎒", category: "Аксессуары", rating: 4.6, desc: "20 л, USB-порт" },
+  { id: 9, name: "Часы спортивные", price: 15990, oldPrice: 18990, icon: "⌚", category: "Аксессуары", rating: 4.7, desc: "GPS, пульсометр" },
+  { id: 10, name: "Книга «JS для всех»", price: 1290, oldPrice: 0, icon: "📚", category: "Книги", rating: 4.8, desc: "450 страниц" }
+];
 
-    const productsEl = document.getElementById("products");
-    const cartItemsEl = document.getElementById("cartItems");
-    const totalEl = document.getElementById("total");
-    const payBtn = document.getElementById("payBtn");
-    const topbar = document.getElementById("topbar");
+const PROMOCODES = { "SALE10": 10, "MARKET20": 20, "VIP": 15 };
 
-    function renderProducts() {
-      productsEl.innerHTML = "";
-      products.forEach(p => {
-        const div = document.createElement("div");
-        div.className = "product";
-        div.innerHTML = `
-          <h3>${p.name}</h3>
-          <div class="price">${p.price} ₽</div>
-          <button onclick="addToCart(${p.id})">В корзину</button>
-        `;
-        productsEl.appendChild(div);
-      });
-    }
+/* ================== ИНИЦИАЛИЗАЦИЯ ================== */
+function init() {
+  if (!localStorage.getItem(LS.products)) save(LS.products, DEFAULT_PRODUCTS);
+  const users = load(LS.users, []);
+  if (!users.some(u => u.login === "admin")) {
+    users.push({ login: "admin", pass: "admin123", role: "admin", created: Date.now() });
+    save(LS.users, users);
+  }
+  if (!localStorage.getItem(LS.orders)) save(LS.orders, []);
+  if (!localStorage.getItem(LS.cart)) save(LS.cart, []);
+  if (!localStorage.getItem(LS.favorites)) save(LS.favorites, []);
+  renderAll();
+}
 
-    function addToCart(id) {
-      const product = products.find(p => p.id === id);
-      const item = cart.find(i => i.id === id);
-      if (item) item.qty++;
-      else cart.push({ ...product, qty: 1 });
-      renderCart();
-    }
+/* ================== ПОЛЬЗОВАТЕЛИ ================== */
+function getUsers() { return load(LS.users, []); }
+function currentUser() {
+  const login = localStorage.getItem(LS.session);
+  if (!login) return null;
+  return getUsers().find(u => u.login === login) || null;
+}
+function isAdmin() { const u = currentUser(); return u && u.role === "admin"; }
 
-    function removeFromCart(id) {
-      cart = cart.filter(i => i.id !== id);
-      renderCart();
-    }
+/* ================== КОРЗИНА ================== */
+function getCart() { return load(LS.cart, []); }
+function saveCart(c) { save(LS.cart, c); }
 
-    function renderCart() {
-      if (cart.length === 0) {
-        cartItemsEl.innerHTML = "<p>Корзина пуста</p>";
-        totalEl.textContent = "";
-        payBtn.style.display = "none";
-        return;
-      }
-      cartItemsEl.innerHTML = cart.map(i => `
-        <div class="cart-item">
-          <span>${i.name} × ${i.qty}</span>
-          <span>${i.price * i.qty} ₽ <button onclick="removeFromCart(${i.id})" style="background:#ff3b30;padding:2px 8px">✕</button></span>
+function addToCart(id) {
+  const cart = getCart();
+  const item = cart.find(i => i.id === id);
+  if (item) item.qty++;
+  else cart.push({ id, qty: 1 });
+  saveCart(cart);
+  renderCart();
+  renderProducts();
+  toast("Товар добавлен в корзину", "success");
+}
+function changeQty(id, delta) {
+  let cart = getCart();
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+  saveCart(cart);
+  renderCart();
+  renderProducts();
+}
+function removeFromCart(id) {
+  saveCart(getCart().filter(i => i.id !== id));
+  renderCart();
+  renderProducts();
+}
+function cartTotal() {
+  const products = load(LS.products, []);
+  return getCart().reduce((sum, i) => {
+    const p = products.find(x => x.id === i.id);
+    return sum + (p ? p.price * i.qty : 0);
+  }, 0);
+}
+let appliedPromo = null;
+function applyPromo() {
+  const code = document.getElementById("promoInput").value.trim().toUpperCase();
+  if (PROMOCODES[code]) {
+    appliedPromo = { code, percent: PROMOCODES[code] };
+    toast(`Промокод ${code} применён: −${PROMOCODES[code]}%`, "success");
+  } else {
+    appliedPromo = null;
+    toast("Промокод не найден", "error");
+  }
+  renderCart();
+}
+
+/* ================== ИЗБРАННОЕ ================== */
+function getFav() { return load(LS.favorites, []); }
+function toggleFav(id) {
+  let fav = getFav();
+  if (fav.includes(id)) fav = fav.filter(x => x !== id);
+  else fav.push(id);
+  save(LS.favorites, fav);
+  renderProducts();
+  renderFavorites();
+}
+
+/* ================== ОТРИСОВКА КАТАЛОГА ================== */
+let activeCategory = "Все";
+
+function renderCategories() {
+  const products = load(LS.products, []);
+  const cats = ["Все", ...new Set(products.map(p => p.category))];
+  const box = document.getElementById("categoryChips");
+  box.innerHTML = cats.map(c =>
+    `<div class="chip ${c === activeCategory ? "active" : ""}" onclick="setCategory('${c}')">${c}</div>`
+  ).join("");
+}
+function setCategory(c) {
+  activeCategory = c;
+  renderCategories();
+  renderProducts();
+}
+
+function renderProducts() {
+  const products = load(LS.products, []);
+  const search = document.getElementById("searchInput").value.toLowerCase();
+  const sort = document.getElementById("sortSelect").value;
+  const cart = getCart();
+  const fav = getFav();
+
+  let list = products.filter(p => {
+    const matchCat = activeCategory === "Все" || p.category === activeCategory;
+    const matchSearch = !search || p.name.toLowerCase().includes(search) || (p.desc || "").toLowerCase().includes(search);
+    return matchCat && matchSearch;
+  });
+
+  if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
+  if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
+  if (sort === "rating") list.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+
+  const grid = document.getElementById("productsGrid");
+  if (!list.length) {
+    grid.innerHTML = `<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:40px">Товары не найдены</p>`;
+    return;
+  }
+  grid.innerHTML = list.map(p => productCard(p, cart, fav)).join("");
+}
+
+function productCard(p, cart, fav) {
+  const inCart = cart.find(i => i.id === p.id);
+  const isFav = fav.includes(p.id);
+  const stars = "★".repeat(Math.round(p.rating || 0)) + "☆".repeat(5 - Math.round(p.rating || 0));
+  return `
+    <div class="product">
+      <div class="product-img">
+        ${p.icon || "🎁"}
+        <button class="fav-btn ${isFav ? "active" : ""}" onclick="toggleFav(${p.id})">${isFav ? "❤️" : "🤍"}</button>
+      </div>
+      <div class="product-body">
+        <div class="product-name">${p.name}</div>
+        <div class="rating"><span class="stars">${stars}</span> ${p.rating || "—"}</div>
+        <div class="product-price">
+          ${p.price.toLocaleString("ru-RU")} ₽
+          ${p.oldPrice ? `<span class="old">${p.oldPrice.toLocaleString("ru-RU")} ₽</span>` : ""}
         </div>
-      `).join("");
-      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      totalEl.textContent = `Итого: ${total} ₽`;
-      payBtn.style.display = "block";
-    }
+        <button class="add-btn ${inCart ? "in-cart" : ""}" onclick="addToCart(${p.id})">
+          ${inCart ? `В корзине (${inCart.qty})` : "В корзину"}
+        </button>
+      </div>
+    </div>
+  `;
+}
 
-    // ---------- Вход / регистрация ----------
-    let authMode = "login";
-    const authModal = document.getElementById("authModal");
-    const authTitle = document.getElementById("authTitle");
-    const authLogin = document.getElementById("authLogin");
-    const authPass = document.getElementById("authPass");
-    const authSubmit = document.getElementById("authSubmit");
-    const authSwitch = document.getElementById("authSwitch");
+function renderFavorites() {
+  const products = load(LS.products, []);
+  const fav = getFav();
+  const list = products.filter(p => fav.includes(p.id));
+  const grid = document.getElementById("favoritesGrid");
+  if (!list.length) {
+    grid.innerHTML = `<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:40px">В избранном пока пусто</p>`;
+    return;
+  }
+  grid.innerHTML = list.map(p => productCard(p, getCart(), fav)).join("");
+}
 
-    function openAuth(mode) {
-      authMode = mode;
-      authTitle.textContent = mode === "login" ? "Вход" : "Регистрация";
-      authSubmit.textContent = mode === "login" ? "Войти" : "Зарегистрироваться";
-      authSwitch.textContent = mode === "login" ? "Нет аккаунта? Регистрация" : "Есть аккаунт? Вход";
-      authLogin.value = "";
-      authPass.value = "";
-      authModal.classList.add("active");
-    }
+/* ================== КОРЗИНА UI ================== */
+function toggleCart(force) {
+  const drawer = document.getElementById("cartDrawer");
+  const overlay = document.getElementById("overlay");
+  const open = force !== undefined ? force : !drawer.classList.contains("active");
+  drawer.classList.toggle("active", open);
+  overlay.classList.toggle("active", open);
+  if (open) renderCart();
+}
 
-    authSwitch.onclick = () => openAuth(authMode === "login" ? "register" : "login");
-    document.getElementById("authCancel").onclick = () => authModal.classList.remove("active");
+function renderCart() {
+  const cart = getCart();
+  const products = load(LS.products, []);
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById("cartCount").textContent = count;
 
-    authSubmit.onclick = () => {
-      const login = authLogin.value.trim();
-      const pass = authPass.value;
-      if (!login || !pass) return alert("Заполните логин и пароль");
+  const body = document.getElementById("cartBody");
+  const foot = document.getElementById("cartFoot");
 
-      const users = loadUsers();
+  if (!cart.length) {
+    body.innerHTML = `<div class="empty-cart">🛒<br><br>Корзина пуста</div>`;
+    foot.innerHTML = "";
+    return;
+  }
 
-      if (authMode === "register") {
-        if (users.some(u => u.login === login)) return alert("Логин уже занят");
-        users.push({ login, pass, role: "user" });
-        saveUsers(users);
-        setSession(login);
-        authModal.classList.remove("active");
-        renderAll();
-        alert("Регистрация успешна!");
-      } else {
-        const user = users.find(u => u.login === login && u.pass === pass);
-        if (!user) return alert("Неверный логин или пароль");
-        setSession(login);
-        authModal.classList.remove("active");
-        renderAll();
-        alert("Вы вошли!");
-      }
-    };
+  body.innerHTML = cart.map(i => {
+    const p = products.find(x => x.id === i.id);
+    if (!p) return "";
+    return `
+      <div class="cart-item">
+        <div class="cart-item-img">${p.icon || "🎁"}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${p.name}</div>
+          <div class="cart-item-price">${p.price.toLocaleString("ru-RU")} ₽ × ${i.qty} = ${(p.price * i.qty).toLocaleString("ru-RU")} ₽</div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(${i.id}, -1)">−</button>
+            <span>${i.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${i.id}, 1)">+</button>
+            <button class="remove-btn" onclick="removeFromCart(${i.id})">🗑</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
 
-    // ---------- Верхняя панель ----------
-    function renderTopbar() {
-      const user = currentUser();
-      if (!user) {
-        topbar.innerHTML = `
-          <button onclick="openAuth('login')">Войти</button>
-          <button onclick="openAuth('register')">Регистрация</button>
-        `;
-      } else {
-        topbar.innerHTML = `
-          <span>👤 ${user.login} ${user.role === "admin" ? '<span class="badge admin">админ</span>' : ''}</span>
-          ${user.role === "admin" ? '<button class="admin" onclick="toggleAdminPanel()">Админ-панель</button>' : ''}
-          <button class="logout" onclick="logout()">Выйти</button>
-        `;
-      }
-    }
+  const subtotal = cartTotal();
+  const discount = appliedPromo ? Math.round(subtotal * appliedPromo.percent / 100) : 0;
+  const total = subtotal - discount;
 
-    function logout() {
-      clearSession();
-      renderAll();
-    }
+  foot.innerHTML = `
+    <div class="promo-row">
+      <input id="promoInput" placeholder="Промокод (SALE10)" value="${appliedPromo ? appliedPromo.code : ""}">
+      <button onclick="applyPromo()">Применить</button>
+    </div>
+    <div class="summary-row"><span>Товары</span><span>${subtotal.toLocaleString("ru-RU")} ₽</span></div>
+    ${discount ? `<div class="summary-row" style="color:var(--success)"><span>Скидка</span><span>−${discount.toLocaleString("ru-RU")} ₽</span></div>` : ""}
+    <div class="summary-row total"><span>Итого</span><span>${total.toLocaleString("ru-RU")} ₽</span></div>
+    <button class="checkout-btn" onclick="openCheckout()">Оформить заказ</button>
+  `;
+}
 
-    // ---------- Админ-панель ----------
-    let adminPanelVisible = false;
+/* ================== ОФОРМЛЕНИЕ ЗАКАЗА ================== */
+function openCheckout() {
+  if (!getCart().length) return toast("Корзина пуста", "error");
+  if (!currentUser()) {
+    toast("Войдите, чтобы оформить заказ", "error");
+    openAuth("login");
+    return;
+  }
+  toggleCart(false);
+  openModal("checkoutModal");
+}
 
-    function toggleAdminPanel() {
-      adminPanelVisible = !adminPanelVisible;
-      renderAdminPanel();
-    }
+document.addEventListener("change", e => {
+  if (e.target.id === "orderPayment") {
+    document.getElementById("cardFields").style.display = e.target.value === "card" ? "block" : "none";
+  }
+});
 
-    function renderAdminPanel() {
-      const user = currentUser();
-      if (!user || user.role !== "admin" || !adminPanelVisible) {
-        const old = document.getElementById("adminPanel");
-        if (old) old.remove();
-        return;
-      }
-      let panel = document.getElementById("adminPanel");
-      if (!panel) {
-        panel = document.createElement("div");
-        panel.id = "adminPanel";
-        panel.className = "admin-panel";
-        document.body.appendChild(panel);
-      }
-      const users = loadUsers();
-      panel.innerHTML = `
-        <h2>Админ-панель — пользователи</h2>
-        <table>
-          <tr><th>Логин</th><th>Роль</th><th>Действия</th></tr>
-          ${users.map(u => `
-            <tr>
-              <td>${u.login}</td>
-              <td><span class="badge ${u.role === "admin" ? "admin" : ""}">${u.role}</span></td>
-              <td>
-                ${u.role === "admin"
-                  ? `<button onclick="setRole('${u.login}','user')" style="background:#888">Снять админа</button>`
-                  : `<button onclick="setRole('${u.login}','admin')" style="background:#ff9500">Сделать админом</button>`}
-              </td>
-            </tr>
-          `).join("")}
-        </table>
-      `;
-    }
+function confirmOrder() {
+  const name = document.getElementById("orderName").value.trim();
+  const phone = document.getElementById("orderPhone").value.trim();
+  const address = document.getElementById("orderAddress").value.trim();
+  const payment = document.getElementById("orderPayment").value;
+  const card = document.getElementById("cardNumber").value.replace(/\s/g, "");
 
-    function setRole(login, role) {
-      const users = loadUsers();
-      const u = users.find(x => x.login === login);
-      if (u) {
-        u.role = role;
-        saveUsers(users);
-        renderAdminPanel();
-        renderTopbar();
-      }
-    }
+  if (!name || !phone || !address) return toast("Заполните все поля", "error");
+  if (payment === "card" && (card.length !== 16 || !/^\d+$/.test(card))) return toast("Введите 16 цифр карты", "error");
 
-    // ---------- Оплата ----------
-    const modal = document.getElementById("payModal");
-    payBtn.onclick = () => {
-      if (!currentUser()) {
-        alert("Войдите в аккаунт, чтобы оформить заказ");
-        openAuth("login");
-        return;
-      }
-      modal.classList.add("active");
-    };
-    document.getElementById("cancelPay").onclick = () => modal.classList.remove("active");
+  const cart = getCart();
+  const products = load(LS.products, []);
+  const items = cart.map(i => {
+    const p = products.find(x => x.id === i.id);
+    return { id: p.id, name: p.name, price: p.price, qty: i.qty, icon: p.icon };
+  });
+  const subtotal = cartTotal();
+  const discount = appliedPromo ? Math.round(subtotal * appliedPromo.percent / 100) : 0;
 
-    document.getElementById("confirmPay").onclick = () => {
-      const num = document.getElementById("cardNumber").value.trim();
-      const name = document.getElementById("cardName").value.trim();
-      const exp = document.getElementById("cardExp").value.trim();
-      const cvc = document.getElementById("cardCvc").value.trim();
+  const order = {
+    id: "ORD-" + Date.now().toString().slice(-6),
+    user: currentUser().login,
+    items,
+    subtotal,
+    discount,
+    total: subtotal - discount,
+    name, phone, address, payment,
+    status: "new",
+    created: Date.now()
+  };
 
-      if (num.length !== 16 || !/^\d+$/.test(num)) return alert("Введите 16 цифр карты");
-      if (!name) return alert("Введите имя");
-      if (!/^\d{2}\/\d{2}$/.test(exp)) return alert("Срок действия в формате ММ/ГГ");
-      if (cvc.length !== 3) return alert("CVC — 3 цифры");
+  const orders = load(LS.orders, []);
+  orders.unshift(order);
+  save(LS.orders, orders);
+  saveCart([]);
+  appliedPromo = null;
+  renderCart();
+  renderProducts();
+  closeModal("checkoutModal");
+  renderOrders();
+  toast(`Заказ ${order.id} оформлен!`, "success");
+  showPage("orders");
+}
 
-      alert(`✅ Оплата прошла!\nСпасибо, ${name}!\nСумма: ${cart.reduce((s,i)=>s+i.price*i.qty,0)} ₽`);
-      cart = [];
-      renderCart();
-      modal.classList.remove("active");
-      document.querySelectorAll(".modal-box input").forEach(i => i.value = "");
-    };
+/* ================== ЗАКАЗЫ ПОЛЬЗОВАТЕЛЯ ================== */
+const STATUS_LABELS = { new: "Новый", processing: "В обработке", delivered: "Доставлен", cancelled: "Отменён" };
 
-    // ---------- Общая отрисовка ----------
-    function renderAll() {
-      renderTopbar();
-      renderProducts();
-      renderCart();
-      renderAdminPanel();
-    }
+function renderOrders() {
+  const user = currentUser();
+  const box = document.getElementById("ordersList");
+  if (!user) {
+    box.innerHTML = `<p style="color:var(--muted);text-align:center;padding:40px">Войдите, чтобы увидеть заказы</p>`;
+    return;
+  }
+  const orders = load(LS.orders, []).filter(o => o.user === user.login);
+  if (!orders.length) {
+    box.innerHTML = `<p style="color:var(--muted);text-align:center;padding:40px">Заказов пока нет</p>`;
+    return;
+  }
+  box.innerHTML = orders.map(o => `
+    <div class="order-card">
+      <div class="order-head">
+        <strong>Заказ ${o.id}</strong>
+        <span class="order-status status-${o.status}">${STATUS_LABELS[o.status]}</span>
+      </div>
+      <div style="font-size:14px;color:var(--muted);margin-bottom:8px">
+        ${new Date(o.created).toLocaleString("ru-RU")}
+      </div>
+      <div style="font-size:14px;margin-bottom:8px">
+        ${o.items.map(i => `${i.icon || "🎁"} ${i.name} × ${i.qty}`).join(", ")}
+      </div>
+      <div style="font-weight:700">Итого: ${o.total.toLocaleString("ru-RU")} ₽</div>
+      <div style="font-size:13px;color:var(--muted);margin-top:6px">
+        Доставка: ${o.address}<br>Оплата: ${o.payment === "card" ? "Картой" : "Наличными"}
+      </div>
+    </div>
+  `).join("");
+}
 
+/* ================== ПРОФИЛЬ ================== */
+function renderProfile() {
+  const user = currentUser();
+  const box = document.getElementById("profileContent");
+  if (!user) {
+    box.innerHTML = `<p style="color:var(--muted);text-align:center;padding:40px">Войдите в аккаунт</p>`;
+    return;
+  }
+  const orders = load(LS.orders, []).filter(o => o.user === user.login);
+  const totalSpent = orders.reduce((s, o) => s + o.total, 0);
+  box.innerHTML = `
+    <div class="profile-card">
+      <div class="avatar">${user.login[0].toUpperCase()}</div>
+      <div style="flex:1">
+        <div style="font-size:18px;font-weight:700">${user.login}
+          ${user.role === "admin" ? '<span class="badge admin">админ</span>' : ""}
+        </div>
+        <div style="color:var(--muted);font-size:14px">Заказов: ${orders.length} · Потрачено: ${totalSpent.toLocaleString("ru-RU")} ₽</div>
+      </div>
+      ${user.role === "admin" ? `<button class="btn-primary" onclick="showPage('admin')">Админ-панель</button>` : ""}
+      <button class="btn-secondary" onclick="logout()">Выйти</button>
+    </div>
+  `;
+}
+
+/* ================== АВТОРИЗАЦИЯ ================== */
+let authMode = "login";
+
+function onAccountClick() {
+  const user = currentUser();
+  if (user) showPage("profile");
+  else openAuth("login");
+}
+function openAuth(mode) {
+  authMode = mode;
+  document.getElementById("authTitle").textContent = mode === "login" ? "Вход" : "Регистрация";
+  document.getElementById("authSubmit").textContent = mode === "login" ? "Войти" : "Зарегистрироваться";
+  document.getElementById("authSwitch").textContent = mode === "login" ? "Нет аккаунта? Регистрация" : "Есть аккаунт? Вход";
+  document.getElementById("authLogin").value = "";
+  document.getElementById("authPass").value = "";
+  openModal("authModal");
+}
+function switchAuthMode() { openAuth(authMode === "login" ? "register" : "login"); }
+
+function submitAuth() {
+  const login = document.getElementById("authLogin").value.trim();
+  const pass = document.getElementById("authPass").value;
+  if (!login || !pass) return toast("Заполните все поля", "error");
+  if (login.length < 3) return toast("Логин минимум 3 символа", "error");
+  if (pass.length < 4) return toast("Пароль минимум 4 символа", "error");
+
+  const users = getUsers();
+  if (authMode === "register") {
+    if (users.some(u => u.login === login)) return toast("Логин уже занят", "error");
+    users.push({ login, pass, role: "user", created: Date.now() });
+    save(LS.users, users);
+    localStorage.setItem(LS.session, login);
+    closeModal("authModal");
     renderAll();
-  </script>
+    toast("Регистрация успешна!", "success");
+  } else {
+    const user = users.find(u => u.login === login && u.pass === pass);
+    if (!user) return toast("Неверный логин или пароль", "error");
+    localStorage.setItem(LS.session, login);
+    closeModal("authModal");
+    renderAll();
+    toast("Добро пожаловать!", "success");
+  }
+}
+
+function logout() {
+  localStorage.removeItem(LS.session);
+  showPage("home");
+  renderAll();
+  toast("Вы вышли из аккаунта");
+}
+
+/* ================== АДМИНКА ================== */
+let adminTab = "products";
+
+function switchAdminTab(tab) {
+  adminTab = tab;
+  document.querySelectorAll(".admin-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  renderAdmin();
+}
+
+function renderAdmin() {
+  const box = document.getElementById("adminContent");
+  if (!isAdmin()) { box.innerHTML = "<p>Доступ запрещён</p>"; return; }
+
+  if (adminTab === "products") renderAdminProducts(box);
+  if (adminTab === "orders") renderAdminOrders(box);
+  if (adminTab === "users") renderAdminUsers(box);
+}
+
+function renderAdminProducts(box) {
+  const products = load(LS.products, []);
+  box.innerHTML = `
+    <div style="margin-bottom:12px">
+      <button class="btn-primary" onclick="openProductModal()">+ Добавить товар</button>
+    </div>
+    <table>
+      <tr><th>Иконка</th><th>Название</th><th>Категория</th><th>Цена</th><th>Действия</th></tr>
+      ${products.map(p => `
+        <tr>
+          <td style="font-size:22px">${p.icon || "🎁"}</td>
+          <td>${p.name}</td>
+          <td>${p.category || "—"}</td>
+          <td>${p.price.toLocaleString("ru-RU")} ₽</td>
+          <td>
+            <button class="small-btn btn-primary" onclick="openProductModal(${p.id})">✏️</button>
+            <button class="small-btn btn-danger" onclick="deleteProduct(${p.id})">🗑</button>
+          </td>
+        </tr>
+      `).join("")}
+    </table>
+  `;
+}
+
+function openProductModal(id) {
+  const products = load(LS.products, []);
+  const p = id ? products.find(x => x.id === id) : null;
+  document.getElementById("productModalTitle").textContent = p ? "Редактировать товар" : "Новый товар";
+  document.getElementById("editProductId").value = p ? p.id : "";
+  document.getElementById("pName").value = p ? p.name : "";
+  document.getElementById("pPrice").value = p ? p.price : "";
+  document.getElementById("pIcon").value = p ? (p.icon || "") : "🎁";
+  document.getElementById("pCategory").value = p ? (p.category || "") : "";
+  document.getElementById("pDesc").value = p ? (p.desc || "") : "";
+  openModal("productModal");
+}
+
+function saveProduct() {
+  const id = document.getElementById("editProductId").value;
+  const name = document.getElementById("pName").value.trim();
+  const price = Number(document.getElementById("pPrice").value);
+  const icon = document.getElementById("pIcon").value.trim() || "🎁";
+  const category = document.getElementById("pCategory").value.trim() || "Разное";
+  const desc = document.getElementById("pDesc").value.trim();
+
+  if (!name || !price || price <= 0) return toast("Укажите название и цену", "error");
+
+  const products = load(LS.products, []);
+  if (id) {
+    const p = products.find(x => x.id === Number(id));
+    Object.assign(p, { name, price, icon, category, desc });
+  } else {
+    products.push({ id: Date.now(), name, price, oldPrice: 0, icon, category, desc, rating: 4.5 });
+  }
+  save(LS.products, products);
+  closeModal("productModal");
+  renderAdmin();
+  renderProducts();
+  toast("Товар сохранён", "success");
+}
+
+function deleteProduct(id) {
+  if (!confirm("Удалить товар?")) return;
+  save(LS.products, load(LS.products, []).filter(p => p.id !== id));
+  renderAdmin();
+  renderProducts();
+  toast("Товар удалён");
+}
+
+function renderAdminOrders(box) {
+  const orders = load(LS.orders, []);
+  if (!orders.length) { box.innerHTML = "<p>Заказов нет</p>"; return; }
+  box.innerHTML = `
+    <table>
+      <tr><th>ID</th><th>Пользователь</th><th>Сумма</th><th>Статус</th><th>Действия</th></tr>
+      ${orders.map(o => `
+        <tr>
+          <td>${o.id}</td>
+          <td>${o.user}</td>
+          <td>${o.total.toLocaleString("ru-RU")} ₽</td>
+          <td><span class="order-status status-${o.status}">${STATUS_LABELS[o.status]}</span></td>
+          <td>
+            <select onchange="changeOrderStatus('${o.id}', this.value)" style="width:auto">
+              ${Object.entries(STATUS_LABELS).map(([k, v]) =>
+                `<option value="${k}" ${o.status === k ? "selected" : ""}>${v}</option>`
+              ).join("")}
+            </select>
+          </td>
+        </tr>
+      `).join("")}
+    </table>
+  `;
+}
+
+function changeOrderStatus(id, status) {
+  const orders = load(LS.orders, []);
+  const o = orders.find(x => x.id === id);
+  if (o) { o.status = status; save(LS.orders, orders); toast("Статус обновлён", "success"); }
+}
+
+function renderAdminUsers(box) {
+  const users = getUsers();
+  const me = currentUser();
+  box.innerHTML = `
+    <table>
+      <tr><th>Логин</th><th>Роль</th><th>Действия</th></tr>
+      ${users.map(u => `
+        <tr>
+          <td>${u.login}</td>
+          <td><span class="badge ${u.role === "admin" ? "admin" : ""}">${u.role}</span></td>
+          <td>
+            ${u.login === me.login
+              ? `<span style="color:var(--muted);font-size:12px">это вы</span>`
+              : u.role === "admin"
+                ? `<button class="small-btn" style="background:#888;color:#fff" onclick="setRole('${u.login}','user')">Снять админа</button>`
+                : `<button class="small-btn" style="background:var(--warning);color:#fff" onclick="setRole('${u.login}','admin')">Сделать админом</button>`}
+          </td>
+        </tr>
+      `).join("")}
+    </table>
+  `;
+}
+
+function setRole(login, role) {
+  const users = getUsers();
+  const u = users.find(x => x.login === login);
+  if (u) { u.role = role; save(LS.users, users); renderAdmin(); toast("Роль изменена", "success"); }
+}
+
+/* ================== НАВИГАЦИЯ ================== */
+function showPage(name) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  const el = document.getElementById("page-" + name);
+  if (el) el.classList.add("active");
+
+  if (name === "favorites") renderFavorites();
+  if (name === "orders") renderOrders();
+  if (name === "profile") renderProfile();
+  if (name === "admin") { if (!isAdmin()) { toast("Доступ запрещён", "error"); showPage("home"); return; } renderAdmin(); }
+  if (name === "home") { renderCategories(); renderProducts(); }
+}
+
+/* ================== МОДАЛКИ И ТОСТЫ ================== */
+function openModal(id) { document.getElementById(id).classList.add("active"); }
+function closeModal(id) { document.getElementById(id).classList.remove("active"); }
+
+document.querySelectorAll(".modal").forEach(m => {
+  m.addEventListener("click", e => { if (e.target === m) m.classList.remove("active"); });
+});
+
+function toast(msg, type = "") {
+  const t = document.createElement("div");
+  t.className = "toast " + type;
+  t.textContent = msg;
+  document.getElementById("toastContainer").appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+/* ================== ОБЩАЯ ОТРИСОВКА ================== */
+function renderAll() {
+  const user = currentUser();
+  document.getElementById("accountLabel").textContent = user ? user.login : "Войти";
+  renderCategories();
+  renderProducts();
+  renderCart();
+  renderFavorites();
+  renderOrders();
+  renderProfile();
+  if (isAdmin()) renderAdmin();
+}
+
+document.getElementById("searchInput").addEventListener("input", () => renderProducts());
+
+init();
+</script>
 </body>
 </html>
