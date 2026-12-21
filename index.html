@@ -290,17 +290,35 @@ function save(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
 
 const PROMOCODES = { "SALE10": 10, "MARKET20": 20, "VIP": 15 };
 
-// ===== Универсальные вызовы Apps Script =====
-async function gsGet(action, params = {}) {
-  const url = new URL(API_BASE);
-  url.searchParams.set("action", action);
-  for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
-  const res = await fetch(url.toString());
-  const data = await res.json();
-  if (data.error) throw new Error(data.error);
-  return data;
+// ===== GET через JSONP (обход CORS редиректа Apps Script) =====
+function gsGet(action, params = {}) {
+  return new Promise((resolve, reject) => {
+    const url = new URL(API_BASE);
+    url.searchParams.set("action", action);
+    for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
+
+    const callbackName = "gsCallback_" + Math.floor(Math.random() * 1000000);
+    url.searchParams.set("callback", callbackName);
+
+    window[callbackName] = (data) => {
+      delete window[callbackName];
+      document.body.removeChild(script);
+      if (data.error) reject(new Error(data.error));
+      else resolve(data);
+    };
+
+    const script = document.createElement("script");
+    script.src = url.toString();
+    script.onerror = () => {
+      delete window[callbackName];
+      document.body.removeChild(script);
+      reject(new Error("Ошибка загрузки"));
+    };
+    document.body.appendChild(script);
+  });
 }
 
+// ===== POST через fetch =====
 async function gsPost(action, body = {}) {
   const res = await fetch(API_BASE, {
     method: "POST",
