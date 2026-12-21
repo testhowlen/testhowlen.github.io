@@ -268,7 +268,8 @@
 <div class="toast-container" id="toastContainer"></div>
 
 <script>
-const API_BASE = "http://localhost:3000/api";
+// ===== ВСТАВЬ URL ВЕБ-ПРИЛОЖЕНИЯ ИЗ APPS SCRIPT (заканчивается на /exec) =====
+const API_BASE = "https://script.google.com/macros/s/AKfycby2eag5J0sK78UC7kFYfITwvM6qITOJlhg37CZxK7_cIMcbpycyHV4Qlh55SPeMLXPI/exec";
 
 const LS = {
   session: "mkt_session",
@@ -289,17 +290,26 @@ function save(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
 
 const PROMOCODES = { "SALE10": 10, "MARKET20": 20, "VIP": 15 };
 
-async function api(path, opts = {}) {
-  const res = await fetch(`${API_BASE}${path}`, {
-    headers: { "Content-Type": "application/json" },
-    ...opts
+// ===== Универсальные вызовы Apps Script =====
+async function gsGet(action, params = {}) {
+  const url = new URL(API_BASE);
+  url.searchParams.set("action", action);
+  for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
+  const res = await fetch(url.toString());
+  const data = await res.json();
+  if (data.error) throw new Error(data.error);
+  return data;
+}
+
+async function gsPost(action, body = {}) {
+  const res = await fetch(API_BASE, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ action, ...body })
   });
-  if (!res.ok) {
-    let err = { error: "Ошибка" };
-    try { err = await res.json(); } catch {}
-    throw new Error(err.error || "Ошибка");
-  }
-  return res.json();
+  const data = await res.json();
+  if (data.error) throw new Error(data.error);
+  return data;
 }
 
 async function init() {
@@ -309,25 +319,10 @@ async function init() {
   renderAll();
 }
 
-async function loadProducts() {
-  productsCache = await api("/products");
-  return productsCache;
-}
-
-async function loadUsers() {
-  usersCache = await api("/users");
-  return usersCache;
-}
-
-async function loadOrders(login) {
-  ordersCache = await api(`/orders/${login}`);
-  return ordersCache;
-}
-
-async function loadAdminOrders() {
-  adminOrdersCache = await api("/admin/orders");
-  return adminOrdersCache;
-}
+async function loadProducts() { productsCache = await gsGet("products"); return productsCache; }
+async function loadUsers() { usersCache = await gsGet("users"); return usersCache; }
+async function loadOrders(login) { ordersCache = await gsGet("orders", { login }); return ordersCache; }
+async function loadAdminOrders() { adminOrdersCache = await gsGet("adminOrders"); return adminOrdersCache; }
 
 function currentUser() {
   const login = localStorage.getItem(LS.session);
@@ -542,15 +537,12 @@ async function confirmOrder() {
   const discount = appliedPromo ? Math.round(subtotal * appliedPromo.percent / 100) : 0;
 
   try {
-    await api("/orders", {
-      method: "POST",
-      body: JSON.stringify({
-        user: currentUser().login,
-        items,
-        total: subtotal - discount,
-        address,
-        payment
-      })
+    await gsPost("createOrder", {
+      user: currentUser().login,
+      items,
+      total: subtotal - discount,
+      address,
+      payment
     });
     saveCart([]);
     appliedPromo = null;
@@ -645,11 +637,8 @@ async function submitAuth() {
   if (login.length < 3) return toast("Логин минимум 3 символа", "error");
   if (pass.length < 4) return toast("Пароль минимум 4 символа", "error");
   try {
-    const endpoint = authMode === "register" ? "/register" : "/login";
-    const user = await api(endpoint, {
-      method: "POST",
-      body: JSON.stringify({ login, password: pass })
-    });
+    const action = authMode === "register" ? "register" : "login";
+    const user = await gsPost(action, { login, password: pass });
     localStorage.setItem(LS.session, user.login);
     await loadUsers();
     closeModal("authModal");
@@ -724,15 +713,9 @@ async function saveProduct() {
   if (!name || !price || price <= 0) return toast("Укажите название и цену", "error");
   try {
     if (id) {
-      await api(`/products/${id}`, {
-        method: "PUT",
-        body: JSON.stringify({ name, price, icon, category, description })
-      });
+      await gsPost("updateProduct", { id: Number(id), name, price, icon, category, description });
     } else {
-      await api("/products", {
-        method: "POST",
-        body: JSON.stringify({ name, price, icon, category, description })
-      });
+      await gsPost("addProduct", { name, price, icon, category, description });
     }
     await loadProducts();
     closeModal("productModal");
@@ -745,7 +728,7 @@ async function saveProduct() {
 async function deleteProduct(id) {
   if (!confirm("Удалить товар?")) return;
   try {
-    await api(`/products/${id}`, { method: "DELETE" });
+    await gsPost("deleteProduct", { id });
     await loadProducts();
     renderAdmin();
     renderProducts();
@@ -781,7 +764,7 @@ async function renderAdminOrders(box) {
 
 async function changeOrderStatus(id, status) {
   try {
-    await api(`/orders/${id}/status`, { method: "PATCH", body: JSON.stringify({ status }) });
+    await gsPost("updateOrderStatus", { id, status });
     toast("Статус обновлён", "success");
     renderAdmin();
   } catch (e) { toast(e.message, "error"); }
@@ -815,7 +798,7 @@ async function renderAdminUsers(box) {
 
 async function setRole(login, role) {
   try {
-    await api(`/users/${login}/role`, { method: "PATCH", body: JSON.stringify({ role }) });
+    await gsPost("setRole", { login, role });
     await loadUsers();
     renderAdmin();
     toast("Роль изменена", "success");
