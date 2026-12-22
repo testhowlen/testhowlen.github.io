@@ -176,7 +176,9 @@
   .product-body { padding: 14px 15px 16px; display: flex; flex-direction: column; flex: 1; }
   .product-name { font-size: 15px; font-weight: 700; margin-bottom: 5px; }
   .rating { font-size: 12px; color: var(--muted); margin-bottom: 9px; display: flex; align-items: center; gap: 6px; }
-  .stars { display: inline-flex; gap: 1px; font-size: 14px; line-height: 1; }
+  .stars {position: relative; display: inline-block; font-size: 14px; line-height: 1; letter-spacing: 1px; white-space: nowrap; vertical-align: middle; }
+  .stars-bg { color: #3b4252; }
+  .stars-fill {position: absolute; top: 0; left: 0; overflow: hidden; color: #fbbf24; white-space: nowrap; }
   .product-price { font-size: 20px; font-weight: 900; letter-spacing: -.4px; margin-bottom: 12px; }
   .add-btn {
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
@@ -637,17 +639,24 @@ function starsHtml(rating) {
   const r = safeRating(rating);
   const full = Math.floor(r);
   const frac = r - full;
-  const star = "★";
-  let html = "";
-  for (let i = 0; i < full; i++) html += `<span style="color:#fbbf24">${star}</span>`;
-  if (frac > 0.05 && full < 5) {
-    const pct = Math.round(frac * 100);
-    html += `<span style="background:linear-gradient(90deg,#fbbf24 ${pct}%,#3b4252 ${pct}%);-webkit-background-clip:text;background-clip:text;color:transparent">${star}</span>`;
-    for (let i = full + 1; i < 5; i++) html += `<span style="color:#3b4252">${star}</span>`;
-  } else {
-    for (let i = full; i < 5; i++) html += `<span style="color:#3b4252">${star}</span>`;
-  }
-  return `<span class="stars">${html}</span>`;
+
+  // Полные звёзды
+  let fullHtml = "";
+  for (let i = 0; i < full; i++) fullHtml += "★";
+
+  // Пустые звёзды (фон)
+  let emptyHtml = "";
+  for (let i = 0; i < 5; i++) emptyHtml += "★";
+
+  // Частичная звезда: рисуем поверх фона только часть символа
+  const fracPct = Math.round(frac * 100);
+
+  return `
+    <span class="stars" aria-label="${r.toFixed(1)} из 5">
+      <span class="stars-bg">${emptyHtml}</span>
+      <span class="stars-fill" style="width:${(r / 5) * 100}%">${emptyHtml}</span>
+    </span>
+  `;
 }
 
 function renderSkeletons() {
