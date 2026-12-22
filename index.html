@@ -86,9 +86,13 @@
   .icon-btn {
     background: rgba(255,255,255,.05); border: 1px solid var(--border);
     padding: 9px 12px; border-radius: 12px; font-size: 14px;
-    display: flex; align-items: center; gap: 7px;
+    display: flex; align-items: center; gap: 7px; position: relative;
   }
   .icon-btn:hover { background: rgba(255,255,255,.1); border-color: var(--border-strong); }
+  .fav-count {
+    background: rgba(239,68,68,.2); color: #f87171; font-size: 11px; font-weight: 800;
+    border-radius: 999px; padding: 1px 6px; min-width: 18px; text-align: center;
+  }
   .cart-count {
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
     color: #fff; font-size: 11px; font-weight: 800;
@@ -147,7 +151,9 @@
   }
   .chip:hover { color: var(--text); border-color: var(--border-strong); }
   .chip.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border-color: transparent; box-shadow: 0 6px 18px rgba(79,140,255,.3); }
-  .toolbar select { width: auto; min-width: 170px; }
+  .toolbar-right { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .toolbar select { width: auto; min-width: 150px; }
+  .toolbar input[type="number"] { width: 95px; }
 
   .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
   .product {
@@ -157,13 +163,23 @@
     border-radius: var(--radius); overflow: hidden;
     display: flex; flex-direction: column; cursor: pointer;
     transition: transform .22s, box-shadow .22s, border-color .22s;
+    animation: cardIn .35s both;
   }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
   .product:hover { transform: translateY(-5px); border-color: rgba(79,140,255,.45); box-shadow: 0 18px 44px rgba(0,0,0,.5), 0 0 0 1px rgba(79,140,255,.2); }
   .product-img {
     height: 160px; display: flex; align-items: center; justify-content: center;
     font-size: 62px; position: relative;
     background: radial-gradient(circle at 50% 120%, rgba(124,92,255,.28), transparent 60%), linear-gradient(180deg, rgba(255,255,255,.04), transparent);
   }
+  .badge-row { position: absolute; left: 12px; top: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .pill {
+    font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px;
+    padding: 4px 8px; border-radius: 999px; color: #fff;
+  }
+  .pill.sale { background: linear-gradient(135deg, #ef4444, #dc2626); }
+  .pill.hit { background: linear-gradient(135deg, #f59e0b, #d97706); }
+  .pill.new { background: linear-gradient(135deg, #22c55e, #16a34a); }
   .fav-btn {
     position: absolute; top: 12px; right: 12px;
     width: 34px; height: 34px; border-radius: 50%;
@@ -176,10 +192,11 @@
   .product-body { padding: 14px 15px 16px; display: flex; flex-direction: column; flex: 1; }
   .product-name { font-size: 15px; font-weight: 700; margin-bottom: 5px; }
   .rating { font-size: 12px; color: var(--muted); margin-bottom: 9px; display: flex; align-items: center; gap: 6px; }
-  .stars {position: relative; display: inline-block; font-size: 14px; line-height: 1; letter-spacing: 1px; white-space: nowrap; vertical-align: middle; }
+  .stars { position: relative; display: inline-block; font-size: 14px; line-height: 1; letter-spacing: 1px; white-space: nowrap; vertical-align: middle; }
   .stars-bg { color: #3b4252; }
-  .stars-fill {position: absolute; top: 0; left: 0; overflow: hidden; color: #fbbf24; white-space: nowrap; }
-  .product-price { font-size: 20px; font-weight: 900; letter-spacing: -.4px; margin-bottom: 12px; }
+  .stars-fill { position: absolute; top: 0; left: 0; overflow: hidden; color: #fbbf24; white-space: nowrap; }
+  .product-price { font-size: 20px; font-weight: 900; letter-spacing: -.4px; margin-bottom: 12px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .old-price { font-size: 13px; color: var(--muted); text-decoration: line-through; font-weight: 500; }
   .add-btn {
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
     color: #fff; padding: 11px; width: 100%; margin-top: auto;
@@ -188,6 +205,7 @@
   }
   .add-btn:hover { box-shadow: 0 8px 22px rgba(79,140,255,.42); }
   .add-btn.in-cart { background: rgba(34,197,94,.16); color: #4ade80; border: 1px solid rgba(34,197,94,.35); box-shadow: none; }
+  .add-btn.disabled { background: rgba(255,255,255,.05); color: var(--muted); border: 1px solid var(--border); box-shadow: none; cursor: not-allowed; }
 
   .skeleton { border-radius: var(--radius); overflow: hidden; background: rgba(255,255,255,.04); border: 1px solid var(--border); height: 318px; position: relative; }
   .skeleton::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.07), transparent); animation: shimmer 1.4s infinite; }
@@ -207,6 +225,7 @@
   .drawer.active { right: 0; }
   .drawer-head { padding: 20px 22px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
   .drawer-head h2 { font-size: 18px; font-weight: 800; }
+  .drawer-total { font-size: 13px; color: var(--muted); font-weight: 600; }
   .close-btn { background: rgba(255,255,255,.06); width: 34px; height: 34px; border-radius: 50%; font-size: 15px; padding: 0; border: 1px solid var(--border); }
   .close-btn:hover { background: rgba(255,255,255,.12); }
   .drawer-body { flex: 1; overflow-y: auto; padding: 18px 22px; }
@@ -262,6 +281,14 @@
   .profile-card { background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
   .avatar { width: 58px; height: 58px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 900; box-shadow: 0 8px 22px rgba(79,140,255,.35); }
 
+  .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 22px; }
+  .dash-card { background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+  .dash-label { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+  .dash-value { font-size: 24px; font-weight: 900; letter-spacing: -.5px; }
+  .dash-card.warn .dash-value { color: #fbbf24; }
+  .dash-card.danger .dash-value { color: #f87171; }
+  .dash-card.good .dash-value { color: #4ade80; }
+
   .admin-tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
   .admin-tab { padding: 9px 17px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid var(--border); font-size: 14px; font-weight: 600; }
   .admin-tab:hover { background: rgba(255,255,255,.09); }
@@ -276,9 +303,11 @@
   .small-btn:hover { background: rgba(255,255,255,.12); }
 
   .toast-container { position: fixed; bottom: 22px; right: 22px; z-index: 200; display: flex; flex-direction: column; gap: 9px; }
-  .toast { background: #0e1523; color: var(--text); padding: 13px 19px; border-radius: 13px; font-size: 14px; font-weight: 500; border: 1px solid var(--border-strong); box-shadow: 0 12px 32px rgba(0,0,0,.5); animation: slideIn .28s cubic-bezier(.22,.8,.3,1); }
+  .toast { background: #0e1523; color: var(--text); padding: 13px 19px; border-radius: 13px; font-size: 14px; font-weight: 500; border: 1px solid var(--border-strong); box-shadow: 0 12px 32px rgba(0,0,0,.5); animation: slideIn .28s cubic-bezier(.22,.8,.3,1); display: flex; align-items: center; gap: 10px; }
   .toast.success { border-color: rgba(34,197,94,.45); }
   .toast.error { border-color: rgba(239,68,68,.5); }
+  .toast button { background: rgba(255,255,255,.1); padding: 5px 10px; font-size: 12px; font-weight: 700; border-radius: 8px; }
+  .toast button:hover { background: rgba(255,255,255,.18); }
   @keyframes slideIn { from { transform: translateX(110%); opacity: 0; } to { transform: none; opacity: 1; } }
 
   .product-view { width: 580px; }
@@ -289,10 +318,33 @@
   .pv-category { display: inline-block; font-size: 12px; color: #bcd0ff; background: rgba(79,140,255,.14); border: 1px solid rgba(79,140,255,.3); padding: 4px 11px; border-radius: 999px; margin-bottom: 11px; font-weight: 600; }
   .pv-rating { font-size: 15px; margin-bottom: 11px; display: flex; align-items: center; gap: 8px; }
   .pv-rating .num { color: var(--muted); font-size: 13px; }
-  .pv-price { font-size: 28px; font-weight: 900; letter-spacing: -.6px; }
+  .pv-price { font-size: 28px; font-weight: 900; letter-spacing: -.6px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .pv-price .old { font-size: 16px; font-weight: 500; color: var(--muted); text-decoration: line-through; }
+  .pv-stock { font-size: 13px; color: var(--muted); margin-top: 8px; }
   .pv-desc { margin-top: 20px; color: #b8c4d9; font-size: 15px; line-height: 1.6; white-space: pre-wrap; }
   .pv-actions { display: flex; gap: 10px; margin-top: 22px; }
   .pv-actions button { flex: 1; padding: 14px; font-size: 15px; font-weight: 800; border-radius: 13px; }
+  .pv-similar { margin-top: 24px; }
+  .pv-similar h4 { font-size: 14px; color: var(--muted); margin-bottom: 12px; text-transform: uppercase; letter-spacing: .5px; }
+  .pv-similar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .pv-similar-item { background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; cursor: pointer; transition: border-color .18s; }
+  .pv-similar-item:hover { border-color: rgba(79,140,255,.45); }
+  .pv-similar-item .ico { font-size: 28px; margin-bottom: 4px; }
+  .pv-similar-item .nm { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pv-similar-item .pr { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+  .progress { display: flex; gap: 6px; margin: 10px 0; }
+  .progress-step { flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.1); }
+  .progress-step.done { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+  .progress-step.active { background: #fbbf24; }
+
+  .history-section { margin-top: 34px; }
+  .history-section h3 { font-size: 18px; font-weight: 800; margin-bottom: 14px; }
+  .history-grid { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; }
+  .history-item { min-width: 120px; background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; cursor: pointer; transition: border-color .18s; }
+  .history-item:hover { border-color: rgba(79,140,255,.45); }
+  .history-item .ico { font-size: 32px; margin-bottom: 4px; }
+  .history-item .nm { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   .loader { display: none; position: fixed; inset: 0; background: rgba(5,7,12,.6); backdrop-filter: blur(3px); z-index: 300; align-items: center; justify-content: center; }
   .loader.active { display: flex; }
@@ -311,10 +363,11 @@
     .pv-top { flex-direction: column; align-items: center; text-align: center; }
     .pv-img { width: 160px; height: 160px; font-size: 72px; }
     .pv-actions { flex-direction: column; }
+    .pv-similar-grid { grid-template-columns: repeat(2, 1fr); }
     .bottom-nav { display: flex; }
     body { padding-bottom: 84px; }
     .toast-container { bottom: 88px; right: 14px; left: 14px; }
-    .toast { text-align: center; }
+    .toast { text-align: center; flex-direction: column; }
   }
 </style>
 </head>
@@ -326,13 +379,14 @@
   <div class="header-inner">
     <div class="logo" onclick="showPage('home')">VOVA<span style="color:#8fb1ff">SHOP</span></div>
     <div class="search-wrap">
-      <input type="text" id="searchInput" placeholder="Найти товар...">
+      <input type="text" id="searchInput" placeholder="Найти товар... (клавиша /)">
     </div>
     <div class="header-actions">
-      <button class="icon-btn" onclick="showPage('favorites')" title="Избранное">❤️</button>
+      <button class="icon-btn" onclick="showPage('favorites')" title="Избранное">❤️ <span class="fav-count" id="favCount">0</span></button>
       <button class="icon-btn" onclick="showPage('orders')" title="Заказы">📦</button>
       <button class="icon-btn" id="accountBtn" onclick="onAccountClick()">👤 <span id="accountLabel">Войти</span></button>
       <button class="icon-btn" onclick="toggleCart()">🛒 <span class="cart-count" id="cartCount">0</span></button>
+      <button class="icon-btn" id="snowToggle" onclick="toggleSnow()" title="Снег">❄</button>
     </div>
   </div>
 </header>
@@ -350,14 +404,22 @@
     </div>
     <div class="toolbar">
       <div class="chips" id="categoryChips"></div>
-      <select id="sortSelect" onchange="renderProducts()">
-        <option value="default">По умолчанию</option>
-        <option value="price-asc">Цена ↑</option>
-        <option value="price-desc">Цена ↓</option>
-        <option value="rating">По рейтингу</option>
-      </select>
+      <div class="toolbar-right">
+        <input type="number" id="minPrice" placeholder="Цена от" oninput="renderProducts()">
+        <input type="number" id="maxPrice" placeholder="до" oninput="renderProducts()">
+        <select id="sortSelect" onchange="renderProducts()">
+          <option value="default">По умолчанию</option>
+          <option value="price-asc">Цена ↑</option>
+          <option value="price-desc">Цена ↓</option>
+          <option value="rating">По рейтингу</option>
+        </select>
+      </div>
     </div>
     <div class="products" id="productsGrid"></div>
+    <div class="history-section" id="historySection" style="display:none">
+      <h3>Вы недавно смотрели</h3>
+      <div class="history-grid" id="historyGrid"></div>
+    </div>
   </section>
 
   <section id="page-favorites" class="page">
@@ -377,6 +439,7 @@
 
   <section id="page-admin" class="page">
     <div class="page-title">⚙️ Админ-панель</div>
+    <div class="dash-grid" id="dashboardGrid"></div>
     <div class="admin-tabs">
       <button class="admin-tab active" data-tab="products" onclick="switchAdminTab('products')">Товары</button>
       <button class="admin-tab" data-tab="orders" onclick="switchAdminTab('orders')">Заказы</button>
@@ -389,7 +452,7 @@
 <div class="overlay" id="overlay" onclick="toggleCart(false)"></div>
 <aside class="drawer" id="cartDrawer">
   <div class="drawer-head">
-    <h2>Корзина</h2>
+    <h2>Корзина <span class="drawer-total" id="cartTotalHeader"></span></h2>
     <button class="close-btn" onclick="toggleCart(false)">✕</button>
   </div>
   <div class="drawer-body" id="cartBody"></div>
@@ -439,16 +502,29 @@
   </div>
 </div>
 
+<div class="modal" id="cancelModal">
+  <div class="modal-box">
+    <h3>Отмена заказа</h3>
+    <div class="form-field"><label>Причина отмены</label><textarea id="cancelReason" rows="3" placeholder="Например: передумал"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal('cancelModal')">Назад</button>
+      <button class="btn-danger" id="cancelOk">Отменить заказ</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="productModal">
   <div class="modal-box">
     <h3 id="productModalTitle">Новый товар</h3>
     <input type="hidden" id="editProductId">
     <div class="form-field"><label>Название</label><input id="pName"></div>
+    <div class="form-field"><label>Старая цена (если есть скидка)</label><input id="pOldPrice" type="number"></div>
     <div class="form-field"><label>Цена</label><input id="pPrice" type="number"></div>
     <div class="form-field"><label>Иконка (эмодзи)</label><input id="pIcon" placeholder="🎁"></div>
     <div class="form-field"><label>Категория</label><input id="pCategory" placeholder="Электроника"></div>
     <div class="form-field"><label>Рейтинг (0–5)</label><input id="pRating" type="number" step="0.1" min="0" max="5" value="4.5"></div>
     <div class="form-field"><label>Описание</label><textarea id="pDesc" rows="3"></textarea></div>
+    <div class="form-field"><label>Остаток на складе</label><input id="pStock" type="number" value="99"></div>
     <div class="modal-actions">
       <button class="btn-secondary" onclick="closeModal('productModal')">Отмена</button>
       <button class="btn-primary" onclick="saveProduct()">Сохранить</button>
@@ -488,17 +564,37 @@
 const API_BASE = "https://script.google.com/macros/s/AKfycby2eag5J0sK78UC7kFYfITwvM6qITOJlhg37CZxK7_cIMcbpycyHV4Qlh55SPeMLXPI/exec";
 
 /* ================== СНЕГ ================== */
-(function snow() {
+let snowEnabled = localStorage.getItem("snow_enabled") !== "0";
+let snowRAF = null;
+
+function toggleSnow() {
+  snowEnabled = !snowEnabled;
+  localStorage.setItem("snow_enabled", snowEnabled ? "1" : "0");
   const canvas = document.getElementById("snowCanvas");
+  canvas.style.display = snowEnabled ? "block" : "none";
+  if (!snowEnabled) {
+    if (snowRAF) cancelAnimationFrame(snowRAF);
+    snowRAF = null;
+  } else {
+    startSnow();
+  }
+}
+
+function startSnow() {
+  const canvas = document.getElementById("snowCanvas");
+  if (!snowEnabled) { canvas.style.display = "none"; return; }
+  canvas.style.display = "block";
   const ctx = canvas.getContext("2d");
   let w, h, flakes = [];
   function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
-  resize(); window.addEventListener("resize", resize);
+  resize();
+  window.addEventListener("resize", resize);
   const count = Math.min(120, Math.floor(window.innerWidth / 12));
   for (let i = 0; i < count; i++) {
     flakes.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.2 + 0.6, speedY: Math.random() * 0.8 + 0.35, speedX: Math.random() * 0.5 - 0.25, opacity: Math.random() * 0.5 + 0.35, swing: Math.random() * Math.PI * 2 });
   }
   function draw() {
+    if (!snowEnabled) return;
     ctx.clearRect(0, 0, w, h);
     for (const f of flakes) {
       f.swing += 0.01; f.y += f.speedY; f.x += f.speedX + Math.sin(f.swing) * 0.35;
@@ -508,17 +604,19 @@ const API_BASE = "https://script.google.com/macros/s/AKfycby2eag5J0sK78UC7kFYfIT
       ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
       ctx.fillStyle = `rgba(255,255,255,${f.opacity})`; ctx.fill();
     }
-    requestAnimationFrame(draw);
+    snowRAF = requestAnimationFrame(draw);
   }
   draw();
-})();
+}
+startSnow();
 
 /* ================== ОБЩЕЕ ================== */
-const LS = { session: "mkt_session", cart: "mkt_cart", favorites: "mkt_favorites" };
+const LS = { session: "mkt_session", cart: "mkt_cart", favorites: "mkt_favorites", history: "mkt_history", lastOrder: "mkt_last_order" };
 let productsCache = [];
 let usersCache = [];
 let ordersCache = [];
 let adminOrdersCache = [];
+let dashboardCache = null;
 
 function load(key, def) { try { return JSON.parse(localStorage.getItem(key)) ?? def; } catch { return def; } }
 function save(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
@@ -561,6 +659,7 @@ async function gsPost(action, body = {}) {
 async function init() {
   if (!localStorage.getItem(LS.cart)) save(LS.cart, []);
   if (!localStorage.getItem(LS.favorites)) save(LS.favorites, []);
+  if (!localStorage.getItem(LS.history)) save(LS.history, []);
   renderSkeletons();
   showLoader();
   try { await loadProducts(); await loadUsers(); } finally { hideLoader(); }
@@ -571,6 +670,7 @@ async function loadProducts() { productsCache = await gsGet("products"); return 
 async function loadUsers() { usersCache = await gsGet("users"); return usersCache; }
 async function loadOrders(login) { ordersCache = await gsGet("orders", { login }); return ordersCache; }
 async function loadAdminOrders() { adminOrdersCache = await gsGet("adminOrders"); return adminOrdersCache; }
+async function loadDashboard() { dashboardCache = await gsGet("dashboard"); return dashboardCache; }
 
 function currentUser() {
   const login = localStorage.getItem(LS.session);
@@ -587,7 +687,7 @@ function addToCart(id) {
   const item = cart.find(i => i.id === id);
   if (item) item.qty++; else cart.push({ id, qty: 1 });
   saveCart(cart); renderCart(); renderProducts();
-  toast("Товар добавлен в корзину", "success");
+  toast("Товар добавлен в корзину", "success", true);
 }
 function changeQty(id, delta) {
   let cart = getCart();
@@ -598,6 +698,13 @@ function changeQty(id, delta) {
   saveCart(cart); renderCart(); renderProducts();
 }
 function removeFromCart(id) { saveCart(getCart().filter(i => i.id !== id)); renderCart(); renderProducts(); }
+function clearCart() {
+  if (!getCart().length) return;
+  openConfirm("Очистить корзину?", "Все товары будут удалены из корзины.", "Очистить", async () => {
+    saveCart([]); renderCart(); renderProducts();
+    toast("Корзина очищена");
+  });
+}
 function cartTotal() {
   return getCart().reduce((sum, i) => {
     const p = productsCache.find(x => x.id === i.id);
@@ -617,9 +724,42 @@ function getFav() { return load(LS.favorites, []); }
 function toggleFav(id) {
   let fav = getFav();
   if (fav.includes(id)) fav = fav.filter(x => x !== id); else fav.push(id);
-  save(LS.favorites, fav); renderProducts(); renderFavorites();
+  save(LS.favorites, fav); renderProducts(); renderFavorites(); updateHeaderCounts();
 }
 
+function updateHeaderCounts() {
+  const fav = getFav();
+  const cart = getCart();
+  const favEl = document.getElementById("favCount");
+  if (favEl) favEl.textContent = fav.length;
+  document.getElementById("cartCount").textContent = cart.reduce((s, i) => s + i.qty, 0);
+}
+
+/* ================== ИСТОРИЯ ================== */
+function pushHistory(id) {
+  let hist = load(LS.history, []);
+  hist = hist.filter(x => x !== id);
+  hist.unshift(id);
+  hist = hist.slice(0, 8);
+  save(LS.history, hist);
+}
+function renderHistory() {
+  const hist = load(LS.history, []);
+  const section = document.getElementById("historySection");
+  const grid = document.getElementById("historyGrid");
+  if (!hist.length) { section.style.display = "none"; return; }
+  const items = hist.map(id => productsCache.find(p => p.id === id)).filter(Boolean);
+  if (!items.length) { section.style.display = "none"; return; }
+  section.style.display = "block";
+  grid.innerHTML = items.map(p => `
+    <div class="history-item" onclick="openProductView(${p.id})">
+      <div class="ico">${p.icon || "🎁"}</div>
+      <div class="nm">${p.name}</div>
+    </div>
+  `).join("");
+}
+
+/* ================== КАТЕГОРИИ ================== */
 let activeCategory = "Все";
 function renderCategories() {
   const cats = ["Все", ...new Set(productsCache.map(p => p.category))];
@@ -637,20 +777,8 @@ function safeRating(r) {
 
 function starsHtml(rating) {
   const r = safeRating(rating);
-  const full = Math.floor(r);
-  const frac = r - full;
-
-  // Полные звёзды
-  let fullHtml = "";
-  for (let i = 0; i < full; i++) fullHtml += "★";
-
-  // Пустые звёзды (фон)
   let emptyHtml = "";
   for (let i = 0; i < 5; i++) emptyHtml += "★";
-
-  // Частичная звезда: рисуем поверх фона только часть символа
-  const fracPct = Math.round(frac * 100);
-
   return `
     <span class="stars" aria-label="${r.toFixed(1)} из 5">
       <span class="stars-bg">${emptyHtml}</span>
@@ -665,40 +793,57 @@ function renderSkeletons() {
 }
 
 function renderProducts() {
-  const search = document.getElementById("searchInput").value.toLowerCase();
+  const search = document.getElementById("searchInput").value.toLowerCase().trim();
   const sort = document.getElementById("sortSelect").value;
+  const minP = Number(document.getElementById("minPrice").value) || 0;
+  const maxP = Number(document.getElementById("maxPrice").value) || Infinity;
   const cart = getCart();
   const fav = getFav();
   let list = productsCache.filter(p => {
     const matchCat = activeCategory === "Все" || p.category === activeCategory;
     const matchSearch = !search || p.name.toLowerCase().includes(search) || (p.description || "").toLowerCase().includes(search);
-    return matchCat && matchSearch;
+    const matchPrice = p.price >= minP && p.price <= maxP;
+    return matchCat && matchSearch && matchPrice;
   });
   if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
   if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
   if (sort === "rating") list.sort((a, b) => safeRating(b.rating) - safeRating(a.rating));
   const grid = document.getElementById("productsGrid");
-  if (!list.length) { grid.innerHTML = `<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:50px">Товары не найдены</p>`; return; }
-  grid.innerHTML = list.map(p => productCard(p, cart, fav)).join("");
+  if (!list.length) { grid.innerHTML = `<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:50px">Товары не найдены. Попробуйте изменить фильтры.</p>`; return; }
+  grid.innerHTML = list.map((p, idx) => productCard(p, cart, fav, idx)).join("");
+  renderHistory();
 }
 
-function productCard(p, cart, fav) {
+function productCard(p, cart, fav, idx) {
   const inCart = cart.find(i => i.id === p.id);
   const isFav = fav.includes(p.id);
   const rating = safeRating(p.rating);
+  const hasSale = p.oldPrice && p.oldPrice > p.price;
+  const discountPct = hasSale ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+  const out = p.stock <= 0;
+  const isHit = rating >= 4.8;
+  const isNew = idx < 6;
   return `
-    <div class="product" onclick="openProductView(${p.id})">
+    <div class="product" style="animation-delay:${Math.min(idx * 30, 300)}ms" onclick="openProductView(${p.id})">
       <div class="product-img">
+        <div class="badge-row">
+          ${hasSale ? `<span class="pill sale">−${discountPct}%</span>` : ""}
+          ${isHit ? `<span class="pill hit">Хит</span>` : ""}
+          ${isNew && !isHit ? `<span class="pill new">Новинка</span>` : ""}
+        </div>
         ${p.icon || "🎁"}
         <button class="fav-btn ${isFav ? "active" : ""}" onclick="event.stopPropagation(); toggleFav(${p.id})">${isFav ? "❤️" : "🤍"}</button>
       </div>
       <div class="product-body">
         <div class="product-name">${p.name}</div>
         <div class="rating">${starsHtml(rating)} <span>${rating.toFixed(1)}</span></div>
-        <div class="product-price">${p.price.toLocaleString("ru-RU")} ₽</div>
-        <button class="add-btn ${inCart ? "in-cart" : ""}" onclick="event.stopPropagation(); addToCart(${p.id})">
-          ${inCart ? `В корзине (${inCart.qty})` : "В корзину"}
-        </button>
+        <div class="product-price">
+          ${p.price.toLocaleString("ru-RU")} ₽
+          ${hasSale ? `<span class="old-price">${p.oldPrice.toLocaleString("ru-RU")} ₽</span>` : ""}
+        </div>
+        ${out
+          ? `<button class="add-btn disabled" onclick="event.stopPropagation()">Нет в наличии</button>`
+          : `<button class="add-btn ${inCart ? "in-cart" : ""}" onclick="event.stopPropagation(); addToCart(${p.id})">${inCart ? `В корзине (${inCart.qty})` : "В корзину"}</button>`}
       </div>
     </div>
   `;
@@ -707,9 +852,13 @@ function productCard(p, cart, fav) {
 function openProductView(id) {
   const p = productsCache.find(x => x.id === id);
   if (!p) return;
+  pushHistory(id);
   const rating = safeRating(p.rating);
   const isFav = getFav().includes(p.id);
   const inCart = getCart().find(i => i.id === p.id);
+  const hasSale = p.oldPrice && p.oldPrice > p.price;
+  const out = p.stock <= 0;
+  const similar = productsCache.filter(x => x.category === p.category && x.id !== p.id).slice(0, 3);
   document.getElementById("productViewBox").innerHTML = `
     <div class="pv-top">
       <div class="pv-img">${p.icon || "🎁"}</div>
@@ -717,15 +866,35 @@ function openProductView(id) {
         <div class="pv-name">${p.name}</div>
         <div class="pv-category">${p.category || "Разное"}</div>
         <div class="pv-rating">${starsHtml(rating)}<span class="num">${rating.toFixed(1)} / 5</span></div>
-        <div class="pv-price">${p.price.toLocaleString("ru-RU")} ₽</div>
+        <div class="pv-price">
+          ${p.price.toLocaleString("ru-RU")} ₽
+          ${hasSale ? `<span class="old">${p.oldPrice.toLocaleString("ru-RU")} ₽</span>` : ""}
+        </div>
+        <div class="pv-stock">${out ? "Нет в наличии" : `В наличии: ${p.stock} шт.`}</div>
       </div>
     </div>
     <div class="pv-desc">${p.description || "Описание не указано."}</div>
     <div class="pv-actions">
       <button class="btn-secondary" onclick="toggleFav(${p.id}); openProductView(${p.id})">${isFav ? "Убрать из избранного" : "В избранное"}</button>
-      <button class="${inCart ? "btn-secondary" : "btn-primary"}" onclick="addToCart(${p.id}); openProductView(${p.id})">${inCart ? "Добавить ещё" : "В корзину"}</button>
+      ${out
+        ? `<button class="btn-secondary" disabled style="opacity:.5;cursor:not-allowed">Нет в наличии</button>`
+        : `<button class="${inCart ? "btn-secondary" : "btn-primary"}" onclick="addToCart(${p.id}); openProductView(${p.id})">${inCart ? "Добавить ещё" : "В корзину"}</button>`}
       <button class="btn-secondary" onclick="closeModal('productViewModal')">Закрыть</button>
     </div>
+    ${similar.length ? `
+      <div class="pv-similar">
+        <h4>Похожие товары</h4>
+        <div class="pv-similar-grid">
+          ${similar.map(s => `
+            <div class="pv-similar-item" onclick="openProductView(${s.id})">
+              <div class="ico">${s.icon || "🎁"}</div>
+              <div class="nm">${s.name}</div>
+              <div class="pr">${s.price.toLocaleString("ru-RU")} ₽</div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    ` : ""}
   `;
   openModal("productViewModal");
 }
@@ -734,8 +903,8 @@ function renderFavorites() {
   const fav = getFav();
   const list = productsCache.filter(p => fav.includes(p.id));
   const grid = document.getElementById("favoritesGrid");
-  if (!list.length) { grid.innerHTML = `<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:50px">В избранном пока пусто</p>`; return; }
-  grid.innerHTML = list.map(p => productCard(p, getCart(), fav)).join("");
+  if (!list.length) { grid.innerHTML = `<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:50px">В избранном пока пусто. Добавляйте товары сердечком.</p>`; return; }
+  grid.innerHTML = list.map((p, idx) => productCard(p, getCart(), fav, idx)).join("");
 }
 
 function toggleCart(force) {
@@ -749,10 +918,12 @@ function toggleCart(force) {
 
 function renderCart() {
   const cart = getCart();
-  document.getElementById("cartCount").textContent = cart.reduce((s, i) => s + i.qty, 0);
+  const totalCount = cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById("cartCount").textContent = totalCount;
+  document.getElementById("cartTotalHeader").textContent = totalCount ? `· ${cartTotal().toLocaleString("ru-RU")} ₽` : "";
   const body = document.getElementById("cartBody");
   const foot = document.getElementById("cartFoot");
-  if (!cart.length) { body.innerHTML = `<div class="empty-cart">🛒<br><br>Корзина пуста</div>`; foot.innerHTML = ""; return; }
+  if (!cart.length) { body.innerHTML = `<div class="empty-cart">🛒<br><br>Корзина пуста.<br><br><button class="btn-secondary" style="padding:9px 16px" onclick="toggleCart(false); showPage('home')">Перейти в каталог</button></div>`; foot.innerHTML = ""; return; }
   body.innerHTML = cart.map(i => {
     const p = productsCache.find(x => x.id === i.id);
     if (!p) return "";
@@ -784,12 +955,17 @@ function renderCart() {
     ${discount ? `<div class="summary-row" style="color:var(--success)"><span>Скидка</span><span>−${discount.toLocaleString("ru-RU")} ₽</span></div>` : ""}
     <div class="summary-row total"><span>Итого</span><span>${total.toLocaleString("ru-RU")} ₽</span></div>
     <button class="checkout-btn" onclick="openCheckout()">Оформить заказ</button>
+    <button class="btn-secondary" style="width:100%; margin-top:8px; padding:10px" onclick="clearCart()">Очистить корзину</button>
   `;
 }
 
 function openCheckout() {
   if (!getCart().length) return toast("Корзина пуста", "error");
   if (!currentUser()) { toast("Войдите, чтобы оформить заказ", "error"); openAuth("login"); return; }
+  const last = load(LS.lastOrder, {});
+  if (last.name) document.getElementById("orderName").value = last.name;
+  if (last.phone) document.getElementById("orderPhone").value = last.phone;
+  if (last.address) document.getElementById("orderAddress").value = last.address;
   toggleCart(false);
   openModal("checkoutModal");
 }
@@ -856,6 +1032,7 @@ async function confirmOrder() {
       payment,
       card: payment === "card" ? card : "—"
     });
+    save(LS.lastOrder, { name, phone, address });
     saveCart([]);
     appliedPromo = null;
     renderCart();
@@ -879,38 +1056,80 @@ function statusClass(s) {
   return "status-cancelled";
 }
 
+function progressBar(status) {
+  const v = statusLabel(status);
+  if (v === "Отменён") return `<div class="progress"><div class="progress-step done" style="background:#ef4444"></div><div class="progress-step"></div><div class="progress-step"></div></div>`;
+  const steps = ["Новый", "В обработке", "Доставлен"];
+  const idx = steps.indexOf(v);
+  return `<div class="progress">${steps.map((s, i) => `<div class="progress-step ${i <= idx ? "done" : ""}"></div>`).join("")}</div>`;
+}
+
 function renderOrders() {
   const user = currentUser();
   const box = document.getElementById("ordersList");
   if (!user) { box.innerHTML = `<p style="color:var(--muted);text-align:center;padding:50px">Войдите, чтобы увидеть заказы</p>`; return; }
   const orders = ordersCache.filter(o => o.userLogin === user.login);
-  if (!orders.length) { box.innerHTML = `<p style="color:var(--muted);text-align:center;padding:50px">Заказов пока нет</p>`; return; }
+  if (!orders.length) { box.innerHTML = `<p style="color:var(--muted);text-align:center;padding:50px">Заказов пока нет.<br><br><button class="btn-primary" style="padding:10px 18px" onclick="showPage('home')">Перейти в каталог</button></p>`; return; }
   box.innerHTML = orders.map(o => `
     <div class="order-card">
       <div class="order-head">
         <strong>Заказ #${o.id}</strong>
         <span class="order-status ${statusClass(o.status)}">${statusLabel(o.status)}</span>
       </div>
+      ${progressBar(o.status)}
       <div style="font-size:14px;color:var(--muted);margin-bottom:9px">${new Date(o.createdAt).toLocaleString("ru-RU")}</div>
       <div style="font-size:14px;margin-bottom:9px">${o.itemsJson}</div>
       <div style="font-weight:800">Итого: ${o.total.toLocaleString("ru-RU")} ₽</div>
       <div style="font-size:13px;color:var(--muted);margin-top:7px">Доставка: ${o.address}<br>Оплата: ${o.payment === "card" ? "Картой" : "Наличными"}${o.card && o.card !== "—" ? ` (${o.card})` : ""}</div>
-      ${statusLabel(o.status) === "Новый" ? `<div style="margin-top:12px"><button class="btn-secondary" style="padding:9px 16px" onclick="askCancelOrder(${o.id})">Отменить заказ</button></div>` : ""}
+      ${o.cancelReason ? `<div style="font-size:13px;color:#f87171;margin-top:6px">Причина отмены: ${o.cancelReason}</div>` : ""}
+      <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-secondary" style="padding:9px 16px" onclick="repeatOrder(${o.id})">Повторить заказ</button>
+        ${statusLabel(o.status) === "Новый" ? `<button class="btn-secondary" style="padding:9px 16px; border-color:rgba(239,68,68,.4); color:#f87171" onclick="askCancelOrder(${o.id})">Отменить</button>` : ""}
+      </div>
     </div>
   `).join("");
 }
 
+function repeatOrder(id) {
+  const o = ordersCache.find(x => x.id === id);
+  if (!o) return;
+  // Пытаемся сопоставить товары по названию из itemsJson
+  const parts = (o.itemsJson || "").split(",").map(s => s.trim());
+  const cart = getCart();
+  let added = 0;
+  parts.forEach(part => {
+    const m = part.match(/^(.+?)\s+×\s+(\d+)$/);
+    if (!m) return;
+    const name = m[1].trim();
+    const qty = Number(m[2]);
+    const p = productsCache.find(x => x.name === name);
+    if (!p) return;
+    const item = cart.find(i => i.id === p.id);
+    if (item) item.qty += qty; else cart.push({ id: p.id, qty });
+    added++;
+  });
+  if (!added) return toast("Товары из заказа больше недоступны", "error");
+  saveCart(cart);
+  renderCart(); renderProducts();
+  toast("Товары добавлены в корзину", "success", true);
+  toggleCart(true);
+}
+
 function askCancelOrder(id) {
-  openConfirm("Отменить заказ?", "Заказ будет помечен как отменённый.", "Отменить", async () => {
+  document.getElementById("cancelReason").value = "";
+  document.getElementById("cancelOk").onclick = async () => {
+    const reason = document.getElementById("cancelReason").value.trim();
+    closeModal("cancelModal");
     showLoader();
     try {
-      await gsPost("cancelOrder", { id, user: currentUser().login });
+      await gsPost("cancelOrder", { id, user: currentUser().login, reason });
       await loadOrders(currentUser().login);
       renderOrders();
       toast("Заказ отменён", "success");
     } catch (e) { toast(e.message, "error"); }
     finally { hideLoader(); }
-  });
+  };
+  openModal("cancelModal");
 }
 
 function renderProfile() {
@@ -977,7 +1196,7 @@ function switchAdminTab(tab) {
   document.querySelectorAll(".admin-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
   renderAdmin();
 }
-function renderAdmin() {
+async function renderAdmin() {
   const box = document.getElementById("adminContent");
   if (!isAdmin()) { box.innerHTML = "<p>Доступ запрещён</p>"; return; }
   if (adminTab === "products") renderAdminProducts(box);
@@ -985,17 +1204,37 @@ function renderAdmin() {
   if (adminTab === "users") renderAdminUsers(box);
 }
 
+async function renderDashboard() {
+  const grid = document.getElementById("dashboardGrid");
+  try {
+    const d = await loadDashboard();
+    grid.innerHTML = `
+      <div class="dash-card"><div class="dash-label">Товаров</div><div class="dash-value">${d.productsCount}</div></div>
+      <div class="dash-card"><div class="dash-label">Заказов всего</div><div class="dash-value">${d.ordersCount}</div></div>
+      <div class="dash-card warn"><div class="dash-label">Новых</div><div class="dash-value">${d.newOrders}</div></div>
+      <div class="dash-card good"><div class="dash-label">Доставлено</div><div class="dash-value">${d.delivered}</div></div>
+      <div class="dash-card"><div class="dash-label">Выручка</div><div class="dash-value">${d.revenue.toLocaleString("ru-RU")} ₽</div></div>
+      <div class="dash-card danger"><div class="dash-label">Нет в наличии</div><div class="dash-value">${d.outOfStock}</div></div>
+      <div class="dash-card warn"><div class="dash-label">Мало на складе</div><div class="dash-value">${d.lowStock}</div></div>
+    `;
+  } catch { grid.innerHTML = ""; }
+}
+
 function renderAdminProducts(box) {
   box.innerHTML = `
-    <div style="margin-bottom:14px"><button class="btn-primary" style="padding:11px 18px" onclick="openProductModal()">+ Добавить товар</button></div>
+    <div style="margin-bottom:14px; display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn-primary" style="padding:11px 18px" onclick="openProductModal()">+ Добавить товар</button>
+    </div>
     <table>
-      <tr><th>Иконка</th><th>Название</th><th>Категория</th><th>Цена</th><th>Действия</th></tr>
+      <tr><th>Иконка</th><th>Название</th><th>Категория</th><th>Старая цена</th><th>Цена</th><th>Остаток</th><th>Действия</th></tr>
       ${productsCache.map(p => `
         <tr>
           <td style="font-size:22px">${p.icon || "🎁"}</td>
           <td>${p.name}</td>
           <td>${p.category || "—"}</td>
+          <td>${p.oldPrice ? p.oldPrice.toLocaleString("ru-RU") + " ₽" : "—"}</td>
           <td>${p.price.toLocaleString("ru-RU")} ₽</td>
+          <td>${p.stock <= 0 ? '<span style="color:#f87171">0</span>' : p.stock <= 3 ? `<span style="color:#fbbf24">${p.stock}</span>` : p.stock}</td>
           <td>
             <button class="small-btn" onclick="openProductModal(${p.id})">✏️</button>
             <button class="small-btn" style="border-color:rgba(239,68,68,.4);color:#f87171" onclick="askDeleteProduct(${p.id})">🗑</button>
@@ -1011,27 +1250,32 @@ function openProductModal(id) {
   document.getElementById("productModalTitle").textContent = p ? "Редактировать товар" : "Новый товар";
   document.getElementById("editProductId").value = p ? p.id : "";
   document.getElementById("pName").value = p ? p.name : "";
+  document.getElementById("pOldPrice").value = p ? (p.oldPrice || "") : "";
   document.getElementById("pPrice").value = p ? p.price : "";
   document.getElementById("pIcon").value = p ? (p.icon || "") : "🎁";
   document.getElementById("pCategory").value = p ? (p.category || "") : "";
   document.getElementById("pRating").value = p ? safeRating(p.rating) : 4.5;
   document.getElementById("pDesc").value = p ? (p.description || "") : "";
+  document.getElementById("pStock").value = p ? p.stock : 99;
   openModal("productModal");
 }
 
 async function saveProduct() {
   const id = document.getElementById("editProductId").value;
   const name = document.getElementById("pName").value.trim();
+  const oldPrice = Number(document.getElementById("pOldPrice").value) || 0;
   const price = Number(document.getElementById("pPrice").value);
   const icon = document.getElementById("pIcon").value.trim() || "🎁";
   const category = document.getElementById("pCategory").value.trim() || "Разное";
   const rating = Number(document.getElementById("pRating").value) || 4.5;
   const description = document.getElementById("pDesc").value.trim();
+  const stock = Number(document.getElementById("pStock").value);
   if (!name || !price || price <= 0) return toast("Укажите название и цену", "error");
+  if (rating < 0 || rating > 5) return toast("Рейтинг от 0 до 5", "error");
   showLoader();
   try {
-    if (id) await gsPost("updateProduct", { id: Number(id), name, price, icon, category, rating, description });
-    else await gsPost("addProduct", { name, price, icon, category, rating, description });
+    if (id) await gsPost("updateProduct", { id: Number(id), name, oldPrice, price, icon, category, rating, description, stock });
+    else await gsPost("addProduct", { name, oldPrice, price, icon, category, rating, description, stock });
     await loadProducts();
     closeModal("productModal");
     renderAdmin();
@@ -1063,6 +1307,9 @@ async function renderAdminOrders(box) {
     await loadAdminOrders();
     if (!adminOrdersCache.length) { box.innerHTML = "<p style='color:var(--muted)'>Заказов нет</p>"; return; }
     box.innerHTML = `
+      <div style="margin-bottom:12px; display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-secondary" style="padding:9px 16px" onclick="exportOrdersCSV()">Экспорт CSV</button>
+      </div>
       <table>
         <tr><th>ID</th><th>Пользователь</th><th>Сумма</th><th>Статус</th><th>Карта</th><th>Действия</th></tr>
         ${adminOrdersCache.map(o => `
@@ -1083,6 +1330,22 @@ async function renderAdminOrders(box) {
       </table>
     `;
   } catch (e) { box.innerHTML = `<p>${e.message}</p>`; }
+}
+
+function exportOrdersCSV() {
+  if (!adminOrdersCache.length) return toast("Нет заказов", "error");
+  const rows = [["ID","Пользователь","Состав","Сумма","Адрес","Оплата","Карта","Статус","Дата","Причина отмены"]];
+  adminOrdersCache.forEach(o => rows.push([
+    o.id, o.userLogin, o.itemsJson, o.total, o.address, o.payment, o.card, o.status,
+    new Date(o.createdAt).toLocaleString("ru-RU"), o.cancelReason || ""
+  ]));
+  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\n");
+  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "orders-" + new Date().toISOString().slice(0,10) + ".csv";
+  a.click();
+  toast("CSV выгружен", "success");
 }
 
 async function changeOrderStatus(id, status) {
@@ -1153,7 +1416,7 @@ function showPage(name) {
   if (name === "favorites") renderFavorites();
   if (name === "orders") { if (currentUser()) loadOrders(currentUser().login).then(renderOrders); else renderOrders(); }
   if (name === "profile") renderProfile();
-  if (name === "admin") { if (!isAdmin()) { toast("Доступ запрещён", "error"); showPage("home"); return; } renderAdmin(); }
+  if (name === "admin") { if (!isAdmin()) { toast("Доступ запрещён", "error"); showPage("home"); return; } renderDashboard(); renderAdmin(); }
   if (name === "home") { renderCategories(); renderProducts(); }
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -1171,27 +1434,45 @@ function openConfirm(title, text, okLabel, onOk) {
   openModal("confirmModal");
 }
 
-function toast(msg, type = "") {
+function toast(msg, type = "", showCartBtn = false) {
   const t = document.createElement("div");
   t.className = "toast " + type;
-  t.textContent = msg;
+  t.innerHTML = `<span>${msg}</span>` + (showCartBtn ? `<button onclick="toggleCart(true); this.closest('.toast').remove()">Корзина</button>` : "");
   document.getElementById("toastContainer").appendChild(t);
-  setTimeout(() => t.remove(), 3200);
+  setTimeout(() => t.remove(), 3500);
 }
 
 function renderAll() {
   const user = currentUser();
   document.getElementById("accountLabel").textContent = user ? user.login : "Войти";
+  updateHeaderCounts();
   renderCategories();
   renderProducts();
   renderCart();
   renderFavorites();
   if (user) loadOrders(user.login).then(renderOrders).catch(() => {});
   renderProfile();
-  if (isAdmin()) renderAdmin();
+  if (isAdmin()) { renderDashboard(); renderAdmin(); }
 }
 
-document.getElementById("searchInput").addEventListener("input", () => renderProducts());
+/* ================== ПОИСК С DEBOUNCE ================== */
+let searchTimer = null;
+document.getElementById("searchInput").addEventListener("input", () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => renderProducts(), 180);
+});
+
+/* ================== КЛАВИАТУРА ================== */
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+    e.preventDefault();
+    document.getElementById("searchInput").focus();
+  }
+  if (e.key === "Escape") {
+    document.querySelectorAll(".modal.active").forEach(m => m.classList.remove("active"));
+    toggleCart(false);
+  }
+});
 
 init();
 </script>
