@@ -80,11 +80,15 @@
   .product-body { padding: 14px 15px 16px; display: flex; flex-direction: column; flex: 1; }
   .product-name { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
   .product-price { font-size: 20px; font-weight: 900; letter-spacing: -.4px; margin-bottom: 12px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-  .old-price { font-size: 13px; color: var(--muted); text-decoration: line-through; font-weight: 500; }
   .add-btn { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; padding: 11px; width: 100%; margin-top: auto; font-weight: 700; border-radius: 12px; box-shadow: 0 6px 18px rgba(79,140,255,.28); }
   .add-btn:hover { box-shadow: 0 8px 22px rgba(79,140,255,.42); }
   .add-btn.in-cart { background: rgba(34,197,94,.16); color: #4ade80; border: 1px solid rgba(34,197,94,.35); box-shadow: none; }
   .add-btn.disabled { background: rgba(255,255,255,.05); color: var(--muted); border: 1px solid var(--border); box-shadow: none; cursor: not-allowed; }
+
+  .qty-bar { display: flex; align-items: center; gap: 6px; margin-top: auto; }
+  .qty-bar .qty-btn { width: 32px; height: 32px; border-radius: 9px; font-size: 16px; padding: 0; border: 1px solid var(--border); background: rgba(255,255,255,.06); }
+  .qty-bar .qty-val { flex: 1; text-align: center; font-weight: 800; font-size: 15px; }
+  .qty-bar .remove-btn { color: var(--danger); font-size: 17px; padding: 4px; }
 
   .skeleton { border-radius: var(--radius); overflow: hidden; background: rgba(255,255,255,.04); border: 1px solid var(--border); height: 270px; position: relative; }
   .skeleton::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.07), transparent); animation: shimmer 1.4s infinite; }
@@ -176,9 +180,7 @@
   .pv-img { width: 160px; height: 160px; border-radius: 18px; background: radial-gradient(circle at 50% 120%, rgba(124,92,255,.3), transparent 60%), rgba(255,255,255,.05); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 84px; margin: 0 auto 16px; }
   .pv-name { font-size: 22px; font-weight: 900; letter-spacing: -.4px; margin-bottom: 6px; }
   .pv-category { display: inline-block; font-size: 12px; color: #bcd0ff; background: rgba(79,140,255,.14); border: 1px solid rgba(79,140,255,.3); padding: 4px 11px; border-radius: 999px; margin-bottom: 12px; font-weight: 600; }
-  .pv-price { font-size: 26px; font-weight: 900; letter-spacing: -.6px; margin-bottom: 6px; display: flex; align-items: baseline; justify-content: center; gap: 10px; }
-  .pv-price .old { font-size: 15px; font-weight: 500; color: var(--muted); text-decoration: line-through; }
-  .pv-stock { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+  .pv-price { font-size: 26px; font-weight: 900; letter-spacing: -.6px; margin-bottom: 14px; display: flex; align-items: baseline; justify-content: center; gap: 10px; }
   .pv-actions { display: flex; flex-direction: column; gap: 10px; }
   .pv-actions button { width: 100%; padding: 14px; font-size: 15px; font-weight: 800; border-radius: 13px; }
 
@@ -192,40 +194,60 @@
   .bottom-nav button span.ico { font-size: 19px; }
   .bottom-nav button.active { color: #8fb1ff; }
 
-  .key-box { background: rgba(79,140,255,.08); border: 1px solid rgba(79,140,255,.3); border-radius: 14px; padding: 16px; text-align: center; margin: 14px 0; }
-  .key-value { font-size: 22px; font-weight: 900; letter-spacing: 1px; color: #8fb1ff; margin-bottom: 10px; word-break: break-all; }
-  .key-copy { padding: 9px 16px; font-weight: 700; background: rgba(255,255,255,.08); border: 1px solid var(--border-strong); }
+  .cred-box { background: rgba(79,140,255,.08); border: 1px solid rgba(79,140,255,.3); border-radius: 14px; padding: 16px; text-align: center; margin: 14px 0; }
+  .cred-multi { font-size: 18px; font-weight: 900; color: #8fb1ff; white-space: pre-line; word-break: break-all; margin-bottom: 10px; }
+  .cred-copy { padding: 9px 16px; font-weight: 700; background: rgba(255,255,255,.08); border: 1px solid var(--border-strong); }
   .instruction { font-size: 14px; color: #b8c4d9; line-height: 1.6; text-align: left; }
   .instruction b { color: #fff; }
 
   .pwd-toggle { position: relative; }
-  .pwd-toggle input { padding-right: 44px; }
-  .pwd-toggle button { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: transparent; padding: 6px; font-size: 16px; }
-  .pwd-rules { list-style: none; margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
-  .pwd-rules li { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 7px; }
+  .pwd-toggle input { padding-right: 46px; }
+  .pwd-toggle button { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: transparent; padding: 6px; font-size: 17px; line-height: 1; display: flex; align-items: center; justify-content: center; }
+  .pwd-rules { list-style: none; margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+  .pwd-rules li { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 8px; transition: color .18s; }
   .pwd-rules li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #ef4444; flex-shrink: 0; transition: background .18s; }
   .pwd-rules li.ok::before { background: #22c55e; }
   .pwd-rules li.ok { color: #4ade80; }
 
-  .cred-box { background: rgba(79,140,255,.08); border: 1px solid rgba(79,140,255,.3); border-radius: 14px; padding: 16px; text-align: center; margin: 14px 0; }
-  .cred-row { margin-bottom: 12px; }
-  .cred-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-  .cred-value { font-size: 20px; font-weight: 900; letter-spacing: 1px; color: #8fb1ff; word-break: break-all; margin-bottom: 6px; }
-  .cred-copy { padding: 7px 14px; font-weight: 700; background: rgba(255,255,255,.08); border: 1px solid var(--border-strong); font-size: 13px; }
+  .code-cells { display: flex; gap: 10px; justify-content: center; margin: 20px 0; }
+  .code-cell { width: 54px; height: 62px; text-align: center; font-size: 26px; font-weight: 900; padding: 0; border-radius: 14px; }
+  .code-cells.error .code-cell { border-color: var(--danger); box-shadow: 0 0 0 3px rgba(239,68,68,.18); }
+  .code-cells.success .code-cell { border-color: var(--success); box-shadow: 0 0 0 3px rgba(34,197,94,.18); }
+  .shake { animation: shake .35s ease; }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+  }
 
   @media (max-width: 760px) {
-    .header-inner { flex-wrap: wrap; }
+    .header-inner { flex-wrap: wrap; gap: 10px; }
+    .logo { font-size: 20px; }
     .search-wrap { order: 3; flex-basis: 100%; }
-    .hero { padding: 28px 22px; }
+    .hero { padding: 24px 18px; border-radius: 18px; }
+    .hero h1 { font-size: 22px; }
     .header-actions .icon-btn[title="Избранное"],
     .header-actions .icon-btn[title="Заказы"],
     .header-actions .icon-btn#accountBtn,
     .header-actions .icon-btn:last-child {
       display: none;
     }
+    main { padding: 14px 12px; }
+    .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .product { border-radius: 14px; }
+    .product-img { height: 110px; font-size: 44px; }
+    .product-body { padding: 10px 10px 12px; }
+    .product-name { font-size: 13px; margin-bottom: 6px; line-height: 1.25; }
+    .product-price { font-size: 16px; margin-bottom: 8px; }
+    .add-btn { padding: 9px; font-size: 13px; border-radius: 10px; }
+    .qty-bar .qty-btn { width: 28px; height: 28px; font-size: 14px; }
+    .qty-bar .qty-val { font-size: 14px; }
+    .fav-btn { width: 28px; height: 28px; font-size: 13px; top: 8px; right: 8px; }
     .bottom-nav { display: flex; }
     body { padding-bottom: 84px; }
-    .toast-container { bottom: 88px; right: 14px; left: 14px; }
+    .toast-container { bottom: 88px; right: 12px; left: 12px; }
     .toast { text-align: center; flex-direction: column; }
     .drawer {
       position: fixed; top: 0; left: 0; right: 0; bottom: 0;
@@ -288,7 +310,10 @@
   </section>
 
   <section id="page-orders" class="page">
-    <div class="page-title">📦 Мои заказы</div>
+    <div class="page-title" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+      <span>📦 Мои заказы</span>
+      <button class="btn-secondary" style="padding:9px 14px; font-size:13px" onclick="openInstruction()">Инструкция</button>
+    </div>
     <div id="ordersList"></div>
   </section>
 
@@ -322,30 +347,56 @@
 <div class="modal" id="authModal">
   <div class="modal-box">
     <h3 id="authTitle">Вход</h3>
-    <div id="authFields">
-      <div class="form-field"><label>Логин</label><input type="text" id="authLogin" placeholder="Введите логин"></div>
+
+    <div id="loginStep">
+      <div class="form-field">
+        <label>Логин или почта</label>
+        <input type="text" id="authLogin" placeholder="Введите логин или почту">
+      </div>
       <div class="form-field pwd-toggle">
         <label>Пароль</label>
         <input type="password" id="authPass" placeholder="Введите пароль">
-        <button type="button" onclick="togglePwd()">👁</button>
+        <button type="button" id="pwdEye" onclick="togglePwd()">👁</button>
       </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('authModal')">Отмена</button>
+        <button class="btn-primary" onclick="submitAuth()">Войти</button>
+      </div>
+      <button class="link-btn" id="authSwitch" onclick="switchAuthMode()">Нет аккаунта? Регистрация</button>
     </div>
-    <div id="registerFields" style="display:none">
+
+    <div id="registerStep" style="display:none">
+      <div class="form-field"><label>Логин</label><input type="text" id="regLogin" placeholder="Минимум 3 символа"></div>
+      <div class="form-field pwd-toggle">
+        <label>Пароль</label>
+        <input type="password" id="regPass" placeholder="Придумайте пароль">
+        <button type="button" id="regPwdEye" onclick="toggleRegPwd()">👁</button>
+        <ul class="pwd-rules" id="pwdRules" style="padding-left:0">
+          <li data-rule="len">6 знаков</li>
+          <li data-rule="upper">1 заглавная буква</li>
+          <li data-rule="lower">1 строчная буква</li>
+          <li data-rule="special">1 специальный символ (не цифра)</li>
+        </ul>
+      </div>
       <div class="form-field"><label>Почта</label><input type="email" id="regEmail" placeholder="you@example.com"></div>
-      <div class="form-field"><label>Код с почты</label><input type="text" id="regCode" placeholder="4 цифры" maxlength="4"></div>
-      <button class="btn-secondary" style="width:100%; padding:10px; margin-bottom:10px" onclick="sendCode()">Отправить код на почту</button>
-      <ul class="pwd-rules" id="pwdRules">
-        <li data-rule="len">6 знаков</li>
-        <li data-rule="upper">1 заглавная буква</li>
-        <li data-rule="lower">1 строчная буква</li>
-        <li data-rule="special">1 специальный символ</li>
-      </ul>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('authModal')">Отмена</button>
+        <button class="btn-primary" onclick="goToCodeStep()">Продолжить</button>
+      </div>
+      <button class="link-btn" onclick="switchAuthMode()">Есть аккаунт? Вход</button>
     </div>
-    <div class="modal-actions">
-      <button class="btn-secondary" onclick="closeModal('authModal')">Отмена</button>
-      <button class="btn-primary" id="authSubmit" onclick="submitAuth()">Войти</button>
+
+    <div id="codeStep" style="display:none">
+      <div style="text-align:center; color:var(--muted); font-size:14px; margin-bottom:6px">Введите 4 цифры кода, отправленного на почту</div>
+      <div class="code-cells" id="codeCells">
+        <input type="text" class="code-cell" maxlength="1" inputmode="numeric" autocomplete="one-time-code">
+        <input type="text" class="code-cell" maxlength="1" inputmode="numeric">
+        <input type="text" class="code-cell" maxlength="1" inputmode="numeric">
+        <input type="text" class="code-cell" maxlength="1" inputmode="numeric">
+      </div>
+      <button class="btn-secondary" style="width:100%; padding:10px" onclick="resendCode()">Отправить код ещё раз</button>
+      <button class="link-btn" onclick="backToLoginStep()">Назад</button>
     </div>
-    <button class="link-btn" id="authSwitch" onclick="switchAuthMode()">Нет аккаунта? Регистрация</button>
   </div>
 </div>
 
@@ -389,12 +440,17 @@
     <h3 id="productModalTitle">Новый товар</h3>
     <input type="hidden" id="editProductId">
     <div class="form-field"><label>Название</label><input id="pName"></div>
-    <div class="form-field"><label>Старая цена</label><input id="pOldPrice" type="number"></div>
     <div class="form-field"><label>Цена</label><input id="pPrice" type="number"></div>
     <div class="form-field"><label>Иконка (эмодзи)</label><input id="pIcon" placeholder="🎁"></div>
     <div class="form-field"><label>Категория</label><input id="pCategory" placeholder="Электроника"></div>
     <div class="form-field"><label>Описание</label><textarea id="pDesc" rows="3"></textarea></div>
-    <div class="form-field"><label>Остаток на складе</label><input id="pStock" type="number" value="99"></div>
+    <div class="form-field">
+      <label>Статус</label>
+      <select id="pStatus">
+        <option value="Активно">Активно</option>
+        <option value="Скрыть">Скрыть</option>
+      </select>
+    </div>
     <div class="modal-actions">
       <button class="btn-secondary" onclick="closeModal('productModal')">Отмена</button>
       <button class="btn-primary" onclick="saveProduct()">Сохранить</button>
@@ -410,25 +466,31 @@
   <div class="modal-box" style="width:460px">
     <h3>Заказ оформлен!</h3>
     <div class="cred-box">
-      <div class="cred-row">
-        <div class="cred-label">Почта</div>
-        <div class="cred-value" id="successEmail" style="font-size:16px; letter-spacing:0; color:#b08cff"></div>
-        <button class="cred-copy" onclick="copyCred('successEmail')">Скопировать почту</button>
-      </div>
-      <div class="cred-row">
-        <div class="cred-label">Ключ</div>
-        <div class="cred-value" id="successKey"></div>
-        <button class="cred-copy" onclick="copyCred('successKey')">Скопировать ключ</button>
-      </div>
+      <div class="cred-multi" id="successCred"></div>
+      <button class="cred-copy" onclick="copyCred('successCred')">Скопировать</button>
     </div>
     <div class="instruction">
       <b>Инструкция:</b><br>
-      1. Скопируйте почту и ключ.<br>
+      1. Скопируйте данные выше (почта и код).<br>
       2. Напишите в Telegram: <b>@vladimir_qwert</b><br>
-      3. Пришлите почту и ключ — вам выдадут товар.
+      3. Пришлите почту и код — вам выдадут товар.
     </div>
     <div class="modal-actions">
       <button class="btn-primary" onclick="closeModal('successModal'); showPage('orders')">К заказам</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="instructionModal">
+  <div class="modal-box" style="width:420px">
+    <h3>Что делать с кодом</h3>
+    <div class="instruction">
+      1. В карточке заказа скопируйте почту и код кнопкой «Скопировать».<br><br>
+      2. Напишите в Telegram: <b>@vladimir_qwert</b><br><br>
+      3. Пришлите скопированные почту и код — вам выдадут товар.
+    </div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="closeModal('instructionModal')">Понятно</button>
     </div>
   </div>
 </div>
@@ -460,7 +522,7 @@
 <script>
 const API_BASE = "https://script.google.com/macros/s/AKfycby2eag5J0sK78UC7kFYfITwvM6qITOJlhg37CZxK7_cIMcbpycyHV4Qlh55SPeMLXPI/exec";
 
-/* ================== СЕЗОНЫ И ЧАСТИЦЫ ================== */
+/* ================== СЕЗОНЫ ================== */
 let currentSeason = 'winter';
 let fxRAF = null;
 
@@ -479,27 +541,29 @@ const SEASON_PARTICLES = {
 };
 
 const SEASON_ACCENT = {
-  winter: { text: '#e8f1ff', bg: 'rgba(79,140,255,.16)', border: 'rgba(79,140,255,.3)' },
-  autumn: { text: '#ffd166', bg: 'rgba(245,158,11,.14)', border: 'rgba(245,158,11,.35)' },
-  spring: { text: '#ff9ed2', bg: 'rgba(236,72,153,.14)', border: 'rgba(236,72,153,.35)' },
-  summer: { text: '#7dffb0', bg: 'rgba(34,197,94,.14)', border: 'rgba(34,197,94,.35)' }
+  winter: { text: '#e8f1ff', bg: 'rgba(79,140,255,.16)', border: 'rgba(79,140,255,.3)', grad: 'linear-gradient(135deg, #8fb6ff, #b18cff)' },
+  autumn: { text: '#ffd166', bg: 'rgba(245,158,11,.14)', border: 'rgba(245,158,11,.35)', grad: 'linear-gradient(135deg, #ffd166, #ff9f43)' },
+  spring: { text: '#ff9ed2', bg: 'rgba(236,72,153,.14)', border: 'rgba(236,72,153,.35)', grad: 'linear-gradient(135deg, #ff9ed2, #c084fc)' },
+  summer: { text: '#7dffb0', bg: 'rgba(34,197,94,.14)', border: 'rgba(34,197,94,.35)', grad: 'linear-gradient(135deg, #7dffb0, #38bdf8)' }
 };
 
 function applySeason(season) {
   currentSeason = season;
   const bg = document.getElementById("bgGradient");
   if (bg) bg.style.background = SEASON_BG[season] || SEASON_BG.winter;
+  const acc = SEASON_ACCENT[season] || SEASON_ACCENT.winter;
   const badge = document.getElementById("heroBadge");
   if (badge) {
-    const acc = SEASON_ACCENT[season] || SEASON_ACCENT.winter;
     badge.style.color = acc.text;
     badge.style.background = acc.bg;
     badge.style.borderColor = acc.border;
   }
   const titleSpan = document.querySelector("#heroTitle span");
   if (titleSpan) {
-    const acc = SEASON_ACCENT[season] || SEASON_ACCENT.winter;
-    titleSpan.style.color = acc.text;
+    titleSpan.style.background = acc.grad;
+    titleSpan.style.webkitBackgroundClip = 'text';
+    titleSpan.style.backgroundClip = 'text';
+    titleSpan.style.color = 'transparent';
   }
   startParticles();
 }
@@ -612,7 +676,7 @@ async function loadSettings() {
     if (idx !== -1) {
       const before = t.slice(0, idx);
       const after = t.slice(idx + 9);
-      titleEl.innerHTML = before + '<span style="color:inherit">согревают</span>' + after;
+      titleEl.innerHTML = before + '<span>согревают</span>' + after;
     } else {
       titleEl.textContent = t;
     }
@@ -635,8 +699,7 @@ function addToCart(id) {
   const cart = getCart();
   const item = cart.find(i => i.id === id);
   if (item) item.qty++; else cart.push({ id, qty: 1 });
-  saveCart(cart); renderCart(); renderProducts();
-  toast("Товар добавлен в корзину", "success", true);
+  saveCart(cart); renderCart(); renderCartPage(); renderProducts();
 }
 function changeQty(id, delta) {
   let cart = getCart();
@@ -644,9 +707,9 @@ function changeQty(id, delta) {
   if (!item) return;
   item.qty += delta;
   if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
-  saveCart(cart); renderCart(); renderProducts();
+  saveCart(cart); renderCart(); renderCartPage(); renderProducts();
 }
-function removeFromCart(id) { saveCart(getCart().filter(i => i.id !== id)); renderCart(); renderProducts(); }
+function removeFromCart(id) { saveCart(getCart().filter(i => i.id !== id)); renderCart(); renderCartPage(); renderProducts(); }
 function cartTotal() {
   return getCart().reduce((sum, i) => {
     const p = productsCache.find(x => x.id === i.id);
@@ -665,7 +728,8 @@ function updateHeaderCounts() {
 
 let activeCategory = "Все";
 function renderCategories() {
-  const cats = ["Все", ...new Set(productsCache.map(p => p.category))];
+  const visible = productsCache.filter(p => (p.status || 'Активно') !== 'Скрыть');
+  const cats = ["Все", ...new Set(visible.map(p => p.category))];
   const box = document.getElementById("categoryChips");
   if (!box) return;
   box.innerHTML = cats.map(c =>
@@ -688,6 +752,7 @@ function renderProducts() {
   const cart = getCart();
   const fav = load(LS.favorites, []);
   let list = productsCache.filter(p => {
+    if ((p.status || 'Активно') === 'Скрыть') return false;
     const matchCat = activeCategory === "Все" || p.category === activeCategory;
     const matchSearch = !search || p.name.toLowerCase().includes(search) || (p.description || "").toLowerCase().includes(search);
     return matchCat && matchSearch;
@@ -703,8 +768,6 @@ function renderProducts() {
 function productCard(p, cart, fav, idx) {
   const inCart = cart.find(i => i.id === p.id);
   const isFav = fav.includes(p.id);
-  const hasSale = p.oldPrice && p.oldPrice > p.price;
-  const out = p.stock <= 0;
   return `
     <div class="product" style="animation-delay:${Math.min(idx * 30, 300)}ms" onclick="openProductView(${p.id})">
       <div class="product-img">
@@ -713,13 +776,15 @@ function productCard(p, cart, fav, idx) {
       </div>
       <div class="product-body">
         <div class="product-name">${p.name}</div>
-        <div class="product-price">
-          ${p.price.toLocaleString("ru-RU")} ₽
-          ${hasSale ? `<span class="old-price">${p.oldPrice.toLocaleString("ru-RU")} ₽</span>` : ""}
-        </div>
-        ${out
-          ? `<button class="add-btn disabled" onclick="event.stopPropagation()">Нет в наличии</button>`
-          : `<button class="add-btn ${inCart ? "in-cart" : ""}" onclick="event.stopPropagation(); addToCart(${p.id})">${inCart ? `В корзине (${inCart.qty})` : "В корзину"}</button>`}
+        <div class="product-price">${p.price.toLocaleString("ru-RU")} ₽</div>
+        ${inCart
+          ? `<div class="qty-bar" onclick="event.stopPropagation()">
+               <button class="qty-btn" onclick="changeQty(${p.id}, -1)">−</button>
+               <span class="qty-val">${inCart.qty}</span>
+               <button class="qty-btn" onclick="changeQty(${p.id}, 1)">+</button>
+               <button class="remove-btn" onclick="removeFromCart(${p.id})">🗑</button>
+             </div>`
+          : `<button class="add-btn" onclick="event.stopPropagation(); addToCart(${p.id})">В корзину</button>`}
       </div>
     </div>
   `;
@@ -730,21 +795,20 @@ function openProductView(id) {
   if (!p) return;
   const isFav = load(LS.favorites, []).includes(p.id);
   const inCart = getCart().find(i => i.id === p.id);
-  const hasSale = p.oldPrice && p.oldPrice > p.price;
-  const out = p.stock <= 0;
   document.getElementById("productViewBox").innerHTML = `
     <div class="pv-img">${p.icon || "🎁"}</div>
     <div class="pv-name">${p.name}</div>
     <div class="pv-category">${p.category || "Разное"}</div>
-    <div class="pv-price">
-      ${p.price.toLocaleString("ru-RU")} ₽
-      ${hasSale ? `<span class="old">${p.oldPrice.toLocaleString("ru-RU")} ₽</span>` : ""}
-    </div>
-    <div class="pv-stock">${out ? "Нет в наличии" : `В наличии: ${p.stock} шт.`}</div>
+    <div class="pv-price">${p.price.toLocaleString("ru-RU")} ₽</div>
     <div class="pv-actions">
-      ${out
-        ? `<button class="btn-secondary" disabled style="opacity:.5;cursor:not-allowed">Нет в наличии</button>`
-        : `<button class="${inCart ? "btn-secondary" : "btn-primary"}" onclick="addToCart(${p.id}); openProductView(${p.id})">${inCart ? `Добавить ещё (в корзине ${inCart.qty})` : "В корзину"}</button>`}
+      ${inCart
+        ? `<div class="qty-bar" style="margin-top:0">
+             <button class="qty-btn" onclick="changeQty(${p.id}, -1); openProductView(${p.id})">−</button>
+             <span class="qty-val">${inCart.qty}</span>
+             <button class="qty-btn" onclick="changeQty(${p.id}, 1); openProductView(${p.id})">+</button>
+             <button class="remove-btn" onclick="removeFromCart(${p.id}); openProductView(${p.id})">🗑</button>
+           </div>`
+        : `<button class="btn-primary" onclick="addToCart(${p.id}); openProductView(${p.id})">В корзину</button>`}
       <button class="btn-secondary" onclick="toggleFav(${p.id}); openProductView(${p.id})">${isFav ? "Убрать из избранного" : "В избранное"}</button>
     </div>
   `;
@@ -760,7 +824,7 @@ function toggleFav(id) {
 
 function renderFavorites() {
   const fav = load(LS.favorites, []);
-  const list = productsCache.filter(p => fav.includes(p.id));
+  const list = productsCache.filter(p => fav.includes(p.id) && (p.status || 'Активно') !== 'Скрыть');
   const grid = document.getElementById("favoritesGrid");
   if (!grid) return;
   if (!list.length) { grid.innerHTML = `<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:50px">В избранном пока пусто. Добавляйте товары сердечком.</p>`; return; }
@@ -980,8 +1044,7 @@ async function finalizeOrder() {
     renderCart(); renderCartPage(); renderProducts();
     await loadOrders(currentUser().login);
     renderOrders();
-    document.getElementById("successKey").textContent = res.key;
-    document.getElementById("successEmail").textContent = emailForSuccess;
+    document.getElementById("successCred").textContent = emailForSuccess + "\n" + res.key;
     openModal("successModal");
   } catch (e) { toast(e.message, "error"); }
   finally { hideLoader(); }
@@ -1009,6 +1072,8 @@ function fallbackCopy(text) {
   document.body.removeChild(ta);
 }
 
+function openInstruction() { openModal("instructionModal"); }
+
 function renderOrders() {
   const user = currentUser();
   const box = document.getElementById("ordersList");
@@ -1016,7 +1081,9 @@ function renderOrders() {
   if (!user) { box.innerHTML = `<p style="color:var(--muted);text-align:center;padding:50px">Войдите, чтобы увидеть заказы</p>`; return; }
   const orders = ordersCache.filter(o => o.userLogin.toLowerCase() === user.login.toLowerCase());
   if (!orders.length) { box.innerHTML = `<p style="color:var(--muted);text-align:center;padding:50px">Заказов пока нет.<br><br><button class="btn-primary" style="padding:10px 18px" onclick="showPage('home')">Перейти в каталог</button></p>`; return; }
-  box.innerHTML = orders.map(o => `
+  box.innerHTML = orders.map(o => {
+    const cred = (o.email || "") + "\n" + (o.key || "");
+    return `
     <div class="order-card">
       <div class="order-head">
         <strong>Заказ #${o.id}</strong>
@@ -1025,9 +1092,13 @@ function renderOrders() {
       <div style="font-size:14px;margin-bottom:9px">${o.itemsJson}</div>
       <div style="font-weight:800">Итого: ${o.total.toLocaleString("ru-RU")} ₽</div>
       <div style="font-size:13px;color:var(--muted);margin-top:7px">Оплата: ${o.payment}</div>
-      ${o.key ? `<div class="key-box" style="margin-top:10px"><div style="font-size:12px;color:var(--muted);margin-bottom:4px">Ключ</div><div style="font-weight:900;letter-spacing:1px;color:#8fb1ff">${o.key}</div></div>` : ""}
+      <div class="cred-box" style="margin-top:10px">
+        <div class="cred-multi" id="ordcred_${o.id}" style="font-size:15px">${cred}</div>
+        <button class="cred-copy" onclick="copyCred('ordcred_${o.id}')">Скопировать</button>
+      </div>
     </div>
-  `).join("");
+  `;
+  }).join("");
 }
 
 function renderProfile() {
@@ -1051,29 +1122,48 @@ function renderProfile() {
   `;
 }
 
+/* ================== АВТОРИЗАЦИЯ ================== */
 let authMode = "login";
+let regData = null;
+
 function onAccountClick() { const user = currentUser(); if (user) showPage("profile"); else openAuth("login"); }
+
 function openAuth(mode) {
   authMode = mode;
   const isReg = mode === "register";
   document.getElementById("authTitle").textContent = isReg ? "Регистрация" : "Вход";
-  document.getElementById("authSubmit").textContent = isReg ? "Зарегистрироваться" : "Войти";
-  document.getElementById("authSwitch").textContent = isReg ? "Есть аккаунт? Вход" : "Нет аккаунта? Регистрация";
-  document.getElementById("registerFields").style.display = isReg ? "block" : "none";
+  document.getElementById("loginStep").style.display = isReg ? "none" : "block";
+  document.getElementById("registerStep").style.display = isReg ? "block" : "none";
+  document.getElementById("codeStep").style.display = "none";
   document.getElementById("authLogin").value = "";
   document.getElementById("authPass").value = "";
-  updatePwdRules();
+  if (isReg) {
+    document.getElementById("regLogin").value = "";
+    document.getElementById("regPass").value = "";
+    document.getElementById("regEmail").value = "";
+    document.getElementById("pwdEye").textContent = "👁";
+    document.getElementById("regPwdEye").textContent = "👁";
+    updatePwdRules();
+  }
   openModal("authModal");
 }
 function switchAuthMode() { openAuth(authMode === "login" ? "register" : "login"); }
 
 function togglePwd() {
   const input = document.getElementById("authPass");
-  input.type = input.type === "password" ? "text" : "password";
+  const eye = document.getElementById("pwdEye");
+  if (input.type === "password") { input.type = "text"; eye.textContent = "🙈"; }
+  else { input.type = "password"; eye.textContent = "👁"; }
+}
+function toggleRegPwd() {
+  const input = document.getElementById("regPass");
+  const eye = document.getElementById("regPwdEye");
+  if (input.type === "password") { input.type = "text"; eye.textContent = "🙈"; }
+  else { input.type = "password"; eye.textContent = "👁"; }
 }
 
 function updatePwdRules() {
-  const val = document.getElementById("authPass").value;
+  const val = document.getElementById("regPass").value;
   const rules = {
     len: val.length >= 6,
     upper: /[A-Z]/.test(val),
@@ -1084,48 +1174,109 @@ function updatePwdRules() {
     li.classList.toggle("ok", !!rules[li.dataset.rule]);
   });
 }
-document.getElementById("authPass").addEventListener("input", updatePwdRules);
-
-async function sendCode() {
-  const email = document.getElementById("regEmail").value.trim();
-  if (!email) return toast("Введите почту", "error");
-  showLoader();
-  try {
-    const res = await gsPost("sendCode", { email });
-    toast("Код отправлен на почту", "success");
-    if (res.testCode) console.log("TEST CODE:", res.testCode);
-  } catch (e) { toast(e.message, "error"); }
-  finally { hideLoader(); }
-}
+document.getElementById("regPass").addEventListener("input", updatePwdRules);
 
 async function submitAuth() {
   const login = document.getElementById("authLogin").value.trim();
   const pass = document.getElementById("authPass").value;
   if (!login || !pass) return toast("Заполните все поля", "error");
-  if (login.length < 3) return toast("Логин минимум 3 символа", "error");
-  if (pass.length < 6) return toast("Пароль минимум 6 символов", "error");
-
   showLoader();
   try {
-    if (authMode === "register") {
-      const email = document.getElementById("regEmail").value.trim();
-      const code = document.getElementById("regCode").value.trim();
-      if (!email) return toast("Укажите почту", "error");
-      if (!code) return toast("Введите код с почты", "error");
-      const user = await gsPost("register", { login, password: pass, email, code });
-      localStorage.setItem(LS.session, user.login);
-      await loadUsers();
+    const user = await gsPost("login", { login, password: pass });
+    localStorage.setItem(LS.session, user.login);
+    await loadUsers();
+    closeModal("authModal");
+    renderAll();
+    toast("Добро пожаловать!", "success");
+  } catch (e) { toast(e.message, "error"); }
+  finally { hideLoader(); }
+}
+
+async function goToCodeStep() {
+  const login = document.getElementById("regLogin").value.trim();
+  const pass = document.getElementById("regPass").value;
+  const email = document.getElementById("regEmail").value.trim();
+  if (login.length < 3) return toast("Логин минимум 3 символа", "error");
+  if (pass.length < 6 || !/[A-Z]/.test(pass) || !/[a-z]/.test(pass) || !/[^A-Za-z0-9]/.test(pass)) return toast("Пароль не соответствует требованиям", "error");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return toast("Введите корректную почту", "error");
+
+  regData = { login, password: pass, email };
+  showLoader();
+  try {
+    const res = await gsPost("sendCode", { email });
+    toast("Код отправлен на почту", "success");
+    if (res.testCode) console.log("TEST CODE:", res.testCode);
+    document.getElementById("loginStep").style.display = "none";
+    document.getElementById("registerStep").style.display = "none";
+    document.getElementById("codeStep").style.display = "block";
+    resetCodeCells();
+    setTimeout(() => document.querySelectorAll(".code-cell")[0].focus(), 50);
+  } catch (e) { toast(e.message, "error"); }
+  finally { hideLoader(); }
+}
+
+async function resendCode() {
+  if (!regData) return;
+  showLoader();
+  try {
+    const res = await gsPost("sendCode", { email: regData.email });
+    toast("Код отправлен ещё раз", "success");
+    if (res.testCode) console.log("TEST CODE:", res.testCode);
+    resetCodeCells();
+    setTimeout(() => document.querySelectorAll(".code-cell")[0].focus(), 50);
+  } catch (e) { toast(e.message, "error"); }
+  finally { hideLoader(); }
+}
+
+function backToLoginStep() {
+  document.getElementById("codeStep").style.display = "none";
+  document.getElementById("registerStep").style.display = "block";
+}
+
+function resetCodeCells() {
+  document.querySelectorAll(".code-cell").forEach(c => { c.value = ""; });
+  document.getElementById("codeCells").classList.remove("error", "success");
+}
+
+document.querySelectorAll(".code-cell").forEach((cell, idx) => {
+  cell.addEventListener("input", () => {
+    const v = cell.value.replace(/\D/g, "").slice(0, 1);
+    cell.value = v;
+    if (v && idx < 3) document.querySelectorAll(".code-cell")[idx + 1].focus();
+    if (idx === 3 && v) checkFullCode();
+  });
+  cell.addEventListener("keydown", e => {
+    if (e.key === "Backspace" && !cell.value && idx > 0) {
+      document.querySelectorAll(".code-cell")[idx - 1].focus();
+    }
+  });
+});
+
+async function checkFullCode() {
+  const cells = document.querySelectorAll(".code-cell");
+  const code = Array.from(cells).map(c => c.value).join("");
+  if (code.length !== 4) return;
+  const wrap = document.getElementById("codeCells");
+  showLoader();
+  try {
+    const res = await gsPost("checkCode", { email: regData.email, code });
+    if (!res.ok) {
+      wrap.classList.add("error");
+      wrap.classList.add("shake");
+      setTimeout(() => wrap.classList.remove("shake"), 400);
+      setTimeout(() => { resetCodeCells(); cells[0].focus(); }, 500);
+      return;
+    }
+    wrap.classList.remove("error");
+    wrap.classList.add("success");
+    const user = await gsPost("register", { ...regData, code });
+    localStorage.setItem(LS.session, user.login);
+    await loadUsers();
+    setTimeout(() => {
       closeModal("authModal");
       renderAll();
       toast("Регистрация успешна!", "success");
-    } else {
-      const user = await gsPost("login", { login, password: pass });
-      localStorage.setItem(LS.session, user.login);
-      await loadUsers();
-      closeModal("authModal");
-      renderAll();
-      toast("Добро пожаловать!", "success");
-    }
+    }, 400);
   } catch (e) { toast(e.message, "error"); }
   finally { hideLoader(); }
 }
@@ -1137,6 +1288,7 @@ function logout() {
   toast("Вы вышли из аккаунта");
 }
 
+/* ================== АДМИНКА ================== */
 let adminTab = "products";
 function switchAdminTab(tab) {
   adminTab = tab;
@@ -1160,12 +1312,12 @@ function renderAdminSettings(box) {
       <div class="form-field"><label>Плашка баннера</label><input id="setBadge" value="${s.badge || ''}"></div>
       <div class="form-field"><label>Заголовок баннера</label><input id="setTitle" value="${s.title || ''}"></div>
       <div class="form-field">
-        <label>Сезон (фон и частицы)</label>
+        <label>Сезон (фон, частицы и цвета заголовка)</label>
         <select id="setSeason">
-          <option value="winter" ${s.season === "winter" ? "selected" : ""}>Зима — снег</option>
-          <option value="autumn" ${s.season === "autumn" ? "selected" : ""}>Осень — жёлтые точки</option>
-          <option value="spring" ${s.season === "spring" ? "selected" : ""}>Весна — розовые точки</option>
-          <option value="summer" ${s.season === "summer" ? "selected" : ""}>Лето — зелёные точки</option>
+          <option value="winter" ${s.season === "winter" ? "selected" : ""}>Зима</option>
+          <option value="autumn" ${s.season === "autumn" ? "selected" : ""}>Осень</option>
+          <option value="spring" ${s.season === "spring" ? "selected" : ""}>Весна</option>
+          <option value="summer" ${s.season === "summer" ? "selected" : ""}>Лето</option>
         </select>
       </div>
       <button class="btn-primary" style="padding:11px 18px" onclick="saveAdminSettings()">Сохранить</button>
@@ -1181,9 +1333,6 @@ async function saveAdminSettings() {
   try {
     await gsPost("saveSettings", { badge, title, season });
     serverSettings = { badge, title, season };
-    document.getElementById("heroBadge").textContent = badge;
-    document.getElementById("heroTitle").textContent = title;
-    applySeason(season);
     await loadSettings();
     toast("Настройки сохранены", "success");
   } catch (e) { toast(e.message, "error"); }
@@ -1194,15 +1343,19 @@ function renderAdminProducts(box) {
   box.innerHTML = `
     <div style="margin-bottom:14px"><button class="btn-primary" style="padding:11px 18px" onclick="openProductModal()">+ Добавить товар</button></div>
     <table>
-      <tr><th>Иконка</th><th>Название</th><th>Категория</th><th>Старая цена</th><th>Цена</th><th>Остаток</th><th>Действия</th></tr>
+      <tr><th>Иконка</th><th>Название</th><th>Категория</th><th>Цена</th><th>Статус</th><th>Действия</th></tr>
       ${productsCache.map(p => `
         <tr>
           <td style="font-size:22px">${p.icon || "🎁"}</td>
           <td>${p.name}</td>
           <td>${p.category || "—"}</td>
-          <td>${p.oldPrice ? p.oldPrice.toLocaleString("ru-RU") + " ₽" : "—"}</td>
           <td>${p.price.toLocaleString("ru-RU")} ₽</td>
-          <td>${p.stock <= 0 ? '<span style="color:#f87171">0</span>' : p.stock <= 3 ? `<span style="color:#fbbf24">${p.stock}</span>` : p.stock}</td>
+          <td>
+            <select onchange="setProductStatus(${p.id}, this.value)" style="width:auto">
+              <option value="Активно" ${(p.status || 'Активно') === 'Активно' ? 'selected' : ''}>Активно</option>
+              <option value="Скрыть" ${(p.status || 'Активно') === 'Скрыть' ? 'selected' : ''}>Скрыть</option>
+            </select>
+          </td>
           <td>
             <button class="small-btn" onclick="openProductModal(${p.id})">✏️</button>
             <button class="small-btn" style="border-color:rgba(239,68,68,.4);color:#f87171" onclick="askDeleteProduct(${p.id})">🗑</button>
@@ -1213,34 +1366,45 @@ function renderAdminProducts(box) {
   `;
 }
 
+async function setProductStatus(id, status) {
+  showLoader();
+  try {
+    const p = productsCache.find(x => x.id === id);
+    await gsPost("updateProduct", { id, name: p.name, price: p.price, icon: p.icon, category: p.category, description: p.description, status });
+    await loadProducts();
+    renderAdmin();
+    renderProducts();
+    toast("Статус изменён", "success");
+  } catch (e) { toast(e.message, "error"); }
+  finally { hideLoader(); }
+}
+
 function openProductModal(id) {
   const p = id ? productsCache.find(x => x.id === id) : null;
   document.getElementById("productModalTitle").textContent = p ? "Редактировать товар" : "Новый товар";
   document.getElementById("editProductId").value = p ? p.id : "";
   document.getElementById("pName").value = p ? p.name : "";
-  document.getElementById("pOldPrice").value = p ? (p.oldPrice || "") : "";
   document.getElementById("pPrice").value = p ? p.price : "";
   document.getElementById("pIcon").value = p ? (p.icon || "") : "🎁";
   document.getElementById("pCategory").value = p ? (p.category || "") : "";
   document.getElementById("pDesc").value = p ? (p.description || "") : "";
-  document.getElementById("pStock").value = p ? p.stock : 99;
+  document.getElementById("pStatus").value = p ? (p.status || "Активно") : "Активно";
   openModal("productModal");
 }
 
 async function saveProduct() {
   const id = document.getElementById("editProductId").value;
   const name = document.getElementById("pName").value.trim();
-  const oldPrice = Number(document.getElementById("pOldPrice").value) || 0;
   const price = Number(document.getElementById("pPrice").value);
   const icon = document.getElementById("pIcon").value.trim() || "🎁";
   const category = document.getElementById("pCategory").value.trim() || "Разное";
   const description = document.getElementById("pDesc").value.trim();
-  const stock = Number(document.getElementById("pStock").value);
+  const status = document.getElementById("pStatus").value;
   if (!name || !price || price <= 0) return toast("Укажите название и цену", "error");
   showLoader();
   try {
-    if (id) await gsPost("updateProduct", { id: Number(id), name, oldPrice, price, icon, category, description, stock });
-    else await gsPost("addProduct", { name, oldPrice, price, icon, category, description, stock });
+    if (id) await gsPost("updateProduct", { id: Number(id), name, price, icon, category, description, status });
+    else await gsPost("addProduct", { name, price, icon, category, description, status });
     await loadProducts();
     closeModal("productModal");
     renderAdmin();
